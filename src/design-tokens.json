@@ -1,33 +1,33 @@
 {
   "name": "QR Tools Web",
-  "version": 1,
-  "meta": { "source": "local", "paths": ["style/tool.css", "style/base.css"], "note": "Brand green and native system typography retained; surfaces and accessible dark theme refined for the QR workspace." },
+  "version": 2,
+  "meta": { "source": "local", "paths": ["style/tool.css", "style/base.css"], "note": "Optical Studio system inspired by tactile macOS utility design; brand emerald and system display typography with WCAG AA light and dark surfaces." },
   "color": {
     "themes": [{ "id": "light", "name": "Light" }, { "id": "dark", "name": "Dark" }],
     "tokens": [
-      { "name": "paper", "value": { "light": "#ffffff", "dark": "#151b19" }, "usage": "Page and form backgrounds." },
-      { "name": "ink", "value": { "light": "#1c2824", "dark": "#edf3ef" }, "usage": "Primary text on paper and soft surfaces." },
-      { "name": "muted", "value": { "light": "#53635c", "dark": "#b9c8bf" }, "usage": "Secondary text on paper and soft surfaces." },
-      { "name": "line", "value": { "light": "#c4d0c9", "dark": "#53665b" }, "usage": "Quiet separators; not the sole indicator of an interactive control." },
-      { "name": "soft", "value": { "light": "#f2f5f3", "dark": "#202a25" }, "usage": "Preview backdrop, neutral controls and table headers." },
-      { "name": "accent", "value": { "light": "#007b69", "dark": "#7bd9b7" }, "usage": "Accessible refinement of the original brand green; primary actions and selected states." },
-      { "name": "on-accent", "value": { "light": "#ffffff", "dark": "#10291f" }, "usage": "Text and icons on accent fills." },
-      { "name": "accent-soft", "value": { "light": "#e9f6f3", "dark": "#163d30" }, "usage": "Selected content types; pair with accent or ink text." },
-      { "name": "error", "value": { "light": "#af2947", "dark": "#ffa7b9" }, "usage": "Errors and validation warnings, always accompanied by text." },
-      { "name": "focus", "value": { "light": "#245da8", "dark": "#a1c9ff" }, "usage": "Keyboard focus; visible against both paper and soft." },
-      { "name": "warm", "value": { "light": "#8f4a17", "dark": "#efbd8c" }, "usage": "Secondary format indicators and sign-tool icons." }
+      { "name": "paper", "value": { "light": "#ffffff", "dark": "#0d1412" }, "usage": "Page and primary canvas backgrounds." },
+      { "name": "ink", "value": { "light": "#0d1b17", "dark": "#edf5f1" }, "usage": "Primary text on paper and soft surfaces." },
+      { "name": "muted", "value": { "light": "#4a5d56", "dark": "#a8bdb4" }, "usage": "Secondary text on paper and soft surfaces." },
+      { "name": "line", "value": { "light": "#d6e0db", "dark": "#2b3d36" }, "usage": "Quiet separators and hairline card borders." },
+      { "name": "soft", "value": { "light": "#f3f7f5", "dark": "#16201d" }, "usage": "Elevated studio backdrops, neutral controls and table headers." },
+      { "name": "accent", "value": { "light": "#007665", "dark": "#6ee0b8" }, "usage": "Accessible brand emerald for primary actions, optical reticles and selected states." },
+      { "name": "on-accent", "value": { "light": "#ffffff", "dark": "#08241b" }, "usage": "Text and icons on accent fills." },
+      { "name": "accent-soft", "value": { "light": "#e5f5f0", "dark": "#11352a" }, "usage": "Selected pills, subtle highlights and badges." },
+      { "name": "error", "value": { "light": "#b42343", "dark": "#ff9eb3" }, "usage": "Errors and validation warnings, always accompanied by text." },
+      { "name": "focus", "value": { "light": "#1d5bbf", "dark": "#8ec2ff" }, "usage": "Keyboard focus ring; visible against both paper and soft." },
+      { "name": "warm", "value": { "light": "#914815", "dark": "#f2be85" }, "usage": "Secondary format badges, warnings and format tags." }
     ]
   },
   "type": {
     "fonts": [],
-    "families": { "sans": "\"Avenir Next\", Avenir, \"Segoe UI\", system-ui, sans-serif", "mono": "ui-monospace, SFMono-Regular, Consolas, monospace" },
+    "families": { "sans": "-apple-system, BlinkMacSystemFont, \"SF Pro Display\", \"Avenir Next\", \"Segoe UI\", system-ui, sans-serif", "mono": "\"SF Mono\", SFMono-Regular, ui-monospace, Menlo, Consolas, monospace" },
     "groups": [{ "name": "Interface", "family": "sans", "styles": [
-      { "name": "page-title", "fontSize": "32px", "lineHeight": "40px", "fontWeight": 700 },
-      { "name": "section-title", "fontSize": "22px", "lineHeight": "30px", "fontWeight": 700 },
+      { "name": "page-title", "fontSize": "34px", "lineHeight": "42px", "fontWeight": 700 },
+      { "name": "section-title", "fontSize": "24px", "lineHeight": "32px", "fontWeight": 700 },
       { "name": "panel-title", "fontSize": "17px", "lineHeight": "26px", "fontWeight": 600 },
       { "name": "body", "fontSize": "16px", "lineHeight": "26px", "fontWeight": 400 },
       { "name": "control", "fontSize": "14px", "lineHeight": "22px", "fontWeight": 600 },
-      { "name": "caption", "fontSize": "13px", "lineHeight": "21px", "fontWeight": 400 }
+      { "name": "caption", "fontSize": "13px", "lineHeight": "20px", "fontWeight": 400 }
     ] }]
   },
   "spacing": { "tokens": [
@@ -39,8 +39,8 @@
     { "name": "space-6", "value": "48px", "usage": "Full-width section separation." }
   ] },
   "radius": { "tokens": [
-    { "name": "radius-sm", "value": "4px", "usage": "Tooltips and small tags." },
-    { "name": "radius-md", "value": "6px", "usage": "Inputs and type selectors." },
-    { "name": "radius-lg", "value": "8px", "usage": "Framed previews and images; never exceed this for cards." }
+    { "name": "radius-sm", "value": "6px", "usage": "Tooltips, keycaps and small tags." },
+    { "name": "radius-md", "value": "10px", "usage": "Inputs, pills and type selectors." },
+    { "name": "radius-lg", "value": "16px", "usage": "Studio panels, mockups and framed previews." }
   ] }
 }
