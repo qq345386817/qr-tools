@@ -1,12 +1,13 @@
 import QRCode from 'qrcode';
-import { createIcons, ArrowUpRight, BrushCleaning, CalendarDays, Camera, CameraOff, ChevronDown, Contact, Copy, Download, ExternalLink, FileDown, Globe, ImageUp, Layers, Link, Mail, Maximize, MessageSquare, Printer, QrCode, RotateCcw, ScanLine, Share2, ShieldCheck, SlidersHorizontal, Type, Upload, Wifi, X } from 'lucide';
+import { createIcons, AlertTriangle, ArrowDown, ArrowRight, ArrowUpRight, BrushCleaning, CalendarDays, Camera, CameraOff, Check, ChevronDown, CircleCheck, Contact, Copy, Cpu, Download, ExternalLink, FileCheck, FileDown, FileText, Globe, Grid3x3, ImageUp, Layers, Link, Lock, Mail, Maximize, MessageSquare, Printer, QrCode, RotateCcw, ScanLine, Share2, ShieldCheck, SlidersHorizontal, Smartphone, Sparkles, Type, Upload, WandSparkles, Wifi, X, Zap } from 'lucide';
 import { cleanLink, contrastRatio, makePayload } from './content.mjs';
 import { inspectContent } from './inspection.mjs';
+import { initShowcase } from './showcase.mjs';
 
 const data = JSON.parse(document.getElementById('page-data').textContent);
 const { ui, messages } = data;
 const $ = (id) => document.getElementById(id);
-createIcons({ icons: { ArrowUpRight, BrushCleaning, CalendarDays, Camera, CameraOff, ChevronDown, Contact, Copy, Download, ExternalLink, FileDown, Globe, ImageUp, Layers, Link, Mail, Maximize, MessageSquare, Printer, QrCode, RotateCcw, ScanLine, Share2, ShieldCheck, SlidersHorizontal, Type, Upload, Wifi, X } });
+createIcons({ icons: { AlertTriangle, ArrowDown, ArrowRight, ArrowUpRight, BrushCleaning, CalendarDays, Camera, CameraOff, Check, ChevronDown, CircleCheck, Contact, Copy, Cpu, Download, ExternalLink, FileCheck, FileDown, FileText, Globe, Grid3x3, ImageUp, Layers, Link, Lock, Mail, Maximize, MessageSquare, Printer, QrCode, RotateCcw, ScanLine, Share2, ShieldCheck, SlidersHorizontal, Smartphone, Sparkles, Type, Upload, WandSparkles, Wifi, X, Zap } });
 
 let type = data.defaultType;
 let mode = data.defaultMode;
@@ -371,3 +372,4 @@ if (!navigator.mediaDevices?.getUserMedia) {
 }
 render();
 changeMode(data.defaultMode);
+initShowcase(data.showcase);

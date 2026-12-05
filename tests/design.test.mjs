@@ -4,6 +4,7 @@ import { readFile, readdir } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { locales, pages } from '../src/locales.mjs';
 import { interfaceLocales } from '../src/interface-locales.mjs';
+import { showcaseLocales } from '../src/showcase-locales.mjs';
 import { contrastRatio } from '../src/content.mjs';
 
 const tokens = JSON.parse(await readFile('src/design-tokens.json', 'utf8'));
@@ -57,5 +58,16 @@ test('type selection and customization remain semantic controls on all tools', a
     assert.equal((html.match(/data-type=/g) ?? []).length, 6);
     assert.ok(html.includes('id="download-png"'));
     assert.ok(!html.includes('fonts.googleapis.com'));
+  }
+});
+
+test('homepage showcase and interactive demo copy cover all eight locales', () => {
+  assert.deepEqual(Object.keys(showcaseLocales).sort(), Object.keys(locales).sort());
+  for (const [code, entry] of Object.entries(showcaseLocales)) {
+    assert.ok(entry.hero.title.trim() && entry.hero.titleAccent.trim(), `${code}: hero title`);
+    assert.equal(entry.duo.steps.length, 3, `${code}: three walkthrough steps`);
+    assert.equal(entry.story.chapters.length, 3, `${code}: three workflow chapters`);
+    assert.equal(entry.bento.cards.length, 6, `${code}: six bento cards`);
+    assert.ok(entry.ecosystem.eyebrow.trim() && entry.appPage.eyebrow.trim(), `${code}: ecosystem/app labels`);
   }
 });
