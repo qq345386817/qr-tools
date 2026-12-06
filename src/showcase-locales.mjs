@@ -115,7 +115,7 @@ export const showcaseLocales = {
       chromeCta: 'Chrome Web Store',
     },
     appPage: {
-      eyebrow: 'Native App · Version 1.6.0',
+      eyebrow: 'Native App · Version 1.6.1',
       safariEyebrow: 'Cross-device handoff',
       featuresEyebrow: 'Built for iOS, iPadOS & macOS',
       compareEyebrow: 'Choose your workflow',
@@ -237,7 +237,7 @@ export const showcaseLocales = {
       chromeCta: 'Chrome 应用店',
     },
     appPage: {
-      eyebrow: '原生应用 · 1.6.0 版本',
+      eyebrow: '原生应用 · 1.6.1 版本',
       safariEyebrow: '跨设备无缝接力',
       featuresEyebrow: '为 iOS、iPadOS 与 macOS 打造',
       compareEyebrow: '选择适合你的方式',
@@ -359,7 +359,7 @@ export const showcaseLocales = {
       chromeCta: 'Chrome 線上應用程式商店',
     },
     appPage: {
-      eyebrow: '原生 App · 1.6.0 版',
+      eyebrow: '原生 App · 1.6.1 版',
       safariEyebrow: '跨裝置快速傳送',
       featuresEyebrow: '專為 iOS、iPadOS 與 macOS 打造',
       compareEyebrow: '選擇適合的流程',
@@ -481,7 +481,7 @@ export const showcaseLocales = {
       chromeCta: 'Chrome ウェブストア',
     },
     appPage: {
-      eyebrow: 'ネイティブアプリ · 1.6.0',
+      eyebrow: 'ネイティブアプリ · 1.6.1',
       safariEyebrow: 'デバイス間ハンドオフ',
       featuresEyebrow: 'iOS・iPadOS・macOS向けに最適化',
       compareEyebrow: '使い方に合わせて選ぶ',
@@ -603,7 +603,7 @@ export const showcaseLocales = {
       chromeCta: 'Chrome 웹 스토어',
     },
     appPage: {
-      eyebrow: '네이티브 앱 · 버전 1.6.0',
+      eyebrow: '네이티브 앱 · 버전 1.6.1',
       safariEyebrow: '기기 간 빠른 공유',
       featuresEyebrow: 'iOS · iPadOS · macOS 최적화',
       compareEyebrow: '환경에 맞는 도구 선택',
@@ -725,7 +725,7 @@ export const showcaseLocales = {
       chromeCta: 'Chrome Web Store',
     },
     appPage: {
-      eyebrow: 'Native App · Version 1.6.0',
+      eyebrow: 'Native App · Version 1.6.1',
       safariEyebrow: 'Geräteübergreifend teilen',
       featuresEyebrow: 'Für iOS, iPadOS & macOS gebaut',
       compareEyebrow: 'Der passende Weg',
@@ -847,7 +847,7 @@ export const showcaseLocales = {
       chromeCta: 'Chrome Web Store',
     },
     appPage: {
-      eyebrow: 'App native · Version 1.6.0',
+      eyebrow: 'App native · Version 1.6.1',
       safariEyebrow: 'Partage inter-appareils',
       featuresEyebrow: 'Conçue pour iOS, iPadOS & macOS',
       compareEyebrow: 'Selon votre besoin',
@@ -969,7 +969,7 @@ export const showcaseLocales = {
       chromeCta: 'Chrome Web Store',
     },
     appPage: {
-      eyebrow: 'App nativa · Versión 1.6.0',
+      eyebrow: 'App nativa · Versión 1.6.1',
       safariEyebrow: 'Envío entre dispositivos',
       featuresEyebrow: 'Diseñada para iOS, iPadOS y macOS',
       compareEyebrow: 'Elige tu flujo',

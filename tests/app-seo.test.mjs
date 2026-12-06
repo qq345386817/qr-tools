@@ -35,7 +35,7 @@ test('native App pages, visible copy and agent documents agree in every language
     assert.equal(entity.aggregateRating, undefined);
     assert.equal(entity.operatingSystem, 'iOS, iPadOS, macOS');
     assert.equal(entity.featureList.length, 6);
-    assert.ok(entity.description.includes('1.6.0'));
+    assert.ok(entity.description.includes('1.6.1'));
     assert.ok(entity.featureList.some((feature) => feature.includes('Avery 5160')));
     assert.ok(markdown.includes('localhost') && markdown.includes('29') && markdown.includes('30'));
     for (const [slug, copy] of [['qr-code-reader', app.readerPromo], ['bulk-qr-code-generator', app.batchPromo]]) {

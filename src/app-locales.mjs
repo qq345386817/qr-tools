@@ -1,9 +1,9 @@
-// App 1.6.0 copy; browser tool capabilities remain separate.
+// App 1.6.1 copy; browser tool capabilities remain separate.
 // Keep browser-only tools distinct from the native App and Safari extension.
 export const appLocales = {
   en: {
     name: 'QR Tools: QR Code Reader', subtitle: 'Generator, WiFi & Batch Export',
-    description: 'QR Tools 1.6.0 · QR codes in a PDF? Pick the code you need, even when several share a page. For a print run, check the finished label sheet against your CSV before printing.',
+    description: 'QR Tools 1.6.1 · QR codes in a PDF? Pick the code you need, even when several share a page. For a print run, check the finished label sheet against your CSV before printing.',
     readerPromo: 'Pick a numbered QR code on a PDF page or in a photo and review its destination before opening it.', batchPromo: 'On US Letter Avery 5160 sheets, set the first unused label. Preflight reads each occupied cell in the finished PDF and compares it with its CSV row.',
     download: 'Download on the App Store', learnMore: 'Explore the App', safariTitle: 'Share a Safari page across devices',
     safariSteps: ['Enable QR Tools in Safari extension settings on iPhone, iPad or Mac.', 'Open the extension on the page you want to share. Edit its URL or text, or optionally remove tracking parameters.', 'Scan the QR code with another device to open the same address. Copy the image or save PNG/SVG from the extension.'],
@@ -29,7 +29,7 @@ export const appLocales = {
   },
   'zh-Hans': {
     name: 'QR Tools 二维码扫描与生成', subtitle: 'Wi-Fi分享、CSV批量标签打印、名片与日历',
-    description: 'QR Tools 1.6.0 · 活动手册里有好几个二维码？直接打开 PDF，翻到那一页，点选要读的码。批量印标签前，还可以逐格核对成品 PDF 和 CSV 里的内容。',
+    description: 'QR Tools 1.6.1 · 活动手册里有好几个二维码？直接打开 PDF，翻到那一页，点选要读的码。批量印标签前，还可以逐格核对成品 PDF 和 CSV 里的内容。',
     readerPromo: '翻到 PDF 中的一页，或导入一张图片，按编号选择二维码，查看目标后再决定是否打开。', batchPromo: '使用 US Letter 的 Avery 5160 标签纸时，可从首个空格续排。印前检查逐格读取最终 PDF，并与对应的 CSV 行比较。',
     download: '在 App Store 下载', learnMore: '了解 App', safariTitle: '用二维码跨设备分享 Safari 网页',
     safariSteps: ['在 iPhone、iPad 或 Mac 的 Safari 扩展设置中启用 QR Tools。', '在想分享的网页打开扩展。可先编辑网址或文本，也可选择清理跟踪参数。', '用另一台设备扫码打开相同地址。也可在扩展中复制二维码图片，或保存 PNG/SVG。'],
@@ -54,7 +54,7 @@ export const appLocales = {
   },
   'zh-Hant': {
     name: 'QR Tools: QRCode 掃描器', subtitle: '產生器、Wi-Fi分享、CSV批次列印與日曆事件',
-    description: 'QR Tools 1.6.0 · 活動手冊裡有好幾個 QR Code？直接開啟 PDF，翻到該頁就能點選要讀的碼。大量列印標籤前，也能逐格核對輸出的 PDF 與 CSV 內容。',
+    description: 'QR Tools 1.6.1 · 活動手冊裡有好幾個 QR Code？直接開啟 PDF，翻到該頁就能點選要讀的碼。大量列印標籤前，也能逐格核對輸出的 PDF 與 CSV 內容。',
     readerPromo: '翻到 PDF 的某一頁，或匯入一張圖片，按編號選擇 QR 碼，先檢視目的地再決定是否開啟。', batchPromo: '使用 US Letter 的 Avery 5160 標籤紙時，可從第一個空位接續列印。列印前逐格讀取最終 PDF，並與對應的 CSV 資料列比對。',
     download: '在 App Store 下載', learnMore: '瞭解 App', safariTitle: '透過 QR Code 跨裝置分享 Safari 網頁',
     safariSteps: ['在 iPhone、iPad 或 Mac 的 Safari 擴充功能設定中啟用 QR Tools。', '在想分享的網頁開啟擴充功能。可先編輯網址或文字，並選擇是否移除追蹤參數。', '用另一台裝置掃碼開啟相同網址。亦可複製 QR 圖片或儲存 PNG/SVG。'],
@@ -79,7 +79,7 @@ export const appLocales = {
   },
   ja: {
     name: 'QR Tools QRコードリーダー・作成', subtitle: 'Wi-Fi共有・CSV一括ラベル印刷・カレンダー',
-    description: 'QR Tools 1.6.0 · PDFの案内状にQRコードがいくつも並んでいても、スクリーンショットは不要。ページを開いて読みたいコードを選べます。ラベルを印刷する前に、完成したPDFをCSVと照合することもできます。',
+    description: 'QR Tools 1.6.1 · PDFの案内状にQRコードがいくつも並んでいても、スクリーンショットは不要。ページを開いて読みたいコードを選べます。ラベルを印刷する前に、完成したPDFをCSVと照合することもできます。',
     readerPromo: 'PDFのページや写真に複数のQRコードがあるときは、番号を選び、リンク先を確認してから開けます。', batchPromo: 'US LetterのAvery 5160ラベル用紙は、最初の空き位置から再開できます。印刷前に完成したPDFを各位置で読み取り、元のCSV行と照合します。',
     download: 'App Storeでダウンロード', learnMore: 'Appについて', safariTitle: 'Safariのページを別の端末へ',
     safariSteps: ['iPhone、iPad、MacのSafari設定でQR Tools拡張機能を有効にします。', '共有したいページで拡張機能を開きます。URLやテキストを編集し、必要に応じて追跡パラメータを削除できます。', '別の端末でQRを読み取ると同じURLが開きます。拡張機能で画像のコピーやPNG・SVG保存もできます。'],
@@ -104,7 +104,7 @@ export const appLocales = {
   },
   ko: {
     name: 'QR Tools QR코드 스캐너·생성기', subtitle: 'Wi-Fi 공유, CSV 일괄 라벨 인쇄와 일정',
-    description: 'QR Tools 1.6.0 · 안내문 PDF에 QR 코드가 여러 개 있어도 화면을 캡처할 필요가 없습니다. 페이지에서 읽을 코드를 고르세요. 라벨을 인쇄하기 전에는 완성된 PDF의 각 코드를 CSV 원본과 대조할 수 있습니다.',
+    description: 'QR Tools 1.6.1 · 안내문 PDF에 QR 코드가 여러 개 있어도 화면을 캡처할 필요가 없습니다. 페이지에서 읽을 코드를 고르세요. 라벨을 인쇄하기 전에는 완성된 PDF의 각 코드를 CSV 원본과 대조할 수 있습니다.',
     readerPromo: 'PDF 페이지나 사진에 QR 코드가 여러 개 있으면 번호로 선택한 뒤 목적지를 확인하고 열 수 있습니다.', batchPromo: 'US Letter 규격의 Avery 5160 라벨 용지에서 첫 빈칸을 지정할 수 있습니다. 인쇄 전에 최종 PDF의 각 라벨을 읽어 원래 CSV 행과 비교합니다.',
     download: 'App Store에서 다운로드', learnMore: '앱 알아보기', safariTitle: 'Safari 페이지를 다른 기기로 공유',
     safariSteps: ['iPhone, iPad 또는 Mac의 Safari 확장 설정에서 QR Tools를 켜세요.', '공유할 페이지에서 확장을 여세요. URL이나 텍스트를 편집하고 추적 매개변수 제거 여부를 선택할 수 있습니다.', '다른 기기로 QR을 스캔하면 같은 주소가 열립니다. 확장에서 이미지 복사와 PNG/SVG 저장도 가능합니다.'],
@@ -129,7 +129,7 @@ export const appLocales = {
   },
   de: {
     name: 'QR Tools: QR Code Scanner', subtitle: 'Generator, WLAN & Etiketten',
-    description: 'QR Tools 1.6.0 · Mehrere QR-Codes auf einer PDF-Seite? Wähle den gewünschten Code direkt aus. Gleiche vor dem Etikettendruck die Codes im fertigen PDF mit deiner CSV-Datei ab.',
+    description: 'QR Tools 1.6.1 · Mehrere QR-Codes auf einer PDF-Seite? Wähle den gewünschten Code direkt aus. Gleiche vor dem Etikettendruck die Codes im fertigen PDF mit deiner CSV-Datei ab.',
     readerPromo: 'Auf einer PDF-Seite oder in einem Foto den gewünschten QR-Code anhand seiner Nummer wählen und vor dem Öffnen das Ziel prüfen.', batchPromo: 'Bei Avery 5160 im US-Letter-Format am ersten freien Etikett fortsetzen. Die Druckprüfung liest jede belegte Position im fertigen PDF und vergleicht sie mit der CSV-Zeile.',
     download: 'Im App Store laden', learnMore: 'App kennenlernen', safariTitle: 'Safari-Seiten zwischen Geräten teilen',
     safariSteps: ['QR Tools in den Safari-Erweiterungseinstellungen auf iPhone, iPad oder Mac aktivieren.', 'Die Erweiterung auf der gewünschten Seite öffnen. URL oder Text bearbeiten und Tracking-Parameter bei Bedarf entfernen.', 'Den QR-Code mit einem anderen Gerät scannen, um dieselbe Adresse zu öffnen. Das Bild kopieren oder PNG/SVG in der Erweiterung speichern.'],
@@ -154,7 +154,7 @@ export const appLocales = {
   },
   fr: {
     name: 'QR Tools: Lecteur de QR Code', subtitle: 'Générateur, Wi-Fi et lots CSV',
-    description: 'QR Tools 1.6.0 · Plusieurs QR codes sur une page PDF ? Choisissez celui à lire. Avant d’imprimer vos étiquettes, comparez les codes du PDF final au contenu de votre CSV.',
+    description: 'QR Tools 1.6.1 · Plusieurs QR codes sur une page PDF ? Choisissez celui à lire. Avant d’imprimer vos étiquettes, comparez les codes du PDF final au contenu de votre CSV.',
     readerPromo: 'Sur une page de PDF ou une photo, choisissez un code QR par son numéro et vérifiez sa destination avant de l’ouvrir.', batchPromo: 'Sur une feuille Avery 5160 au format US Letter, indiquez la première case libre. Avant impression, l’app relit chaque case occupée du PDF final et la compare à la ligne du CSV.',
     download: 'Télécharger sur l’App Store', learnMore: 'Découvrir l’app', safariTitle: 'Partager une page Safari entre appareils',
     safariSteps: ['Activez QR Tools dans les réglages des extensions Safari sur iPhone, iPad ou Mac.', 'Ouvrez l’extension sur la page à partager. Modifiez l’URL ou le texte et supprimez les paramètres de suivi si vous le souhaitez.', 'Scannez le QR avec un autre appareil pour ouvrir la même adresse. Copiez l’image ou enregistrez un PNG/SVG depuis l’extension.'],
@@ -179,7 +179,7 @@ export const appLocales = {
   },
   es: {
     name: 'QR Tools: Lector y Generador', subtitle: 'Escáner QR, WiFi y etiquetas',
-    description: 'QR Tools 1.6.0 · ¿Hay varios códigos QR en una página de un PDF? Elige el que quieres leer. Antes de imprimir etiquetas, compara los códigos del PDF final con los datos de tu CSV.',
+    description: 'QR Tools 1.6.1 · ¿Hay varios códigos QR en una página de un PDF? Elige el que quieres leer. Antes de imprimir etiquetas, compara los códigos del PDF final con los datos de tu CSV.',
     readerPromo: 'En una página de un PDF o en una foto, elige el código QR por su número y revisa el destino antes de abrirlo.', batchPromo: 'En hojas Avery 5160 de tamaño carta (US Letter), indica la primera casilla libre. Antes de imprimir, la app lee cada casilla ocupada del PDF final y la compara con su fila del CSV.',
     download: 'Descargar en el App Store', learnMore: 'Conoce la app', safariTitle: 'Comparte páginas de Safari entre dispositivos',
     safariSteps: ['Activa QR Tools en los ajustes de extensiones de Safari de iPhone, iPad o Mac.', 'Abre la extensión en la página que quieras compartir. Edita la URL o el texto y elimina parámetros de seguimiento si lo deseas.', 'Escanea el QR con otro dispositivo para abrir la misma dirección. Copia la imagen o guarda PNG/SVG desde la extensión.'],
