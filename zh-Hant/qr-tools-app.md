@@ -2,7 +2,7 @@
 
 產生器、Wi-Fi分享、CSV批次列印與日曆事件
 
-QR Tools 1.6.0 · 活動手冊裡有好幾個 QR Code？直接開啟 PDF，翻到該頁就能點選要讀的碼。大量列印標籤前，也能逐格核對輸出的 PDF 與 CSV 內容。
+QR Tools 1.6.1 · 活動手冊裡有好幾個 QR Code？直接開啟 PDF，翻到該頁就能點選要讀的碼。大量列印標籤前，也能逐格核對輸出的 PDF 與 CSV 內容。
 
 [在 App Store 下載](https://apps.apple.com/app/id6526476285)
 

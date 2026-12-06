@@ -18,7 +18,7 @@ Generate a new Wi-Fi QR code using the new details. The old image does not updat
 
 ## QR Tools: QR Code Reader
 
-QR Tools 1.6.0 · QR codes in a PDF? Pick the code you need, even when several share a page. For a print run, check the finished label sheet against your CSV before printing.
+QR Tools 1.6.1 · QR codes in a PDF? Pick the code you need, even when several share a page. For a print run, check the finished label sheet against your CSV before printing.
 
 [Explore the App](https://qrtools.luopeike.com/qr-tools-app.md)
 

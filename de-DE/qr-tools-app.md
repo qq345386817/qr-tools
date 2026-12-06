@@ -2,7 +2,7 @@
 
 Generator, WLAN & Etiketten
 
-QR Tools 1.6.0 · Mehrere QR-Codes auf einer PDF-Seite? Wähle den gewünschten Code direkt aus. Gleiche vor dem Etikettendruck die Codes im fertigen PDF mit deiner CSV-Datei ab.
+QR Tools 1.6.1 · Mehrere QR-Codes auf einer PDF-Seite? Wähle den gewünschten Code direkt aus. Gleiche vor dem Etikettendruck die Codes im fertigen PDF mit deiner CSV-Datei ab.
 
 [Im App Store laden](https://apps.apple.com/app/id6526476285)
 

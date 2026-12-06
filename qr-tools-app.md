@@ -2,7 +2,7 @@
 
 Generator, WiFi & Batch Export
 
-QR Tools 1.6.0 · QR codes in a PDF? Pick the code you need, even when several share a page. For a print run, check the finished label sheet against your CSV before printing.
+QR Tools 1.6.1 · QR codes in a PDF? Pick the code you need, even when several share a page. For a print run, check the finished label sheet against your CSV before printing.
 
 [Download on the App Store](https://apps.apple.com/app/id6526476285)
 

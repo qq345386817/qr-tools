@@ -2,7 +2,7 @@
 
 Générateur, Wi-Fi et lots CSV
 
-QR Tools 1.6.0 · Plusieurs QR codes sur une page PDF ? Choisissez celui à lire. Avant d’imprimer vos étiquettes, comparez les codes du PDF final au contenu de votre CSV.
+QR Tools 1.6.1 · Plusieurs QR codes sur une page PDF ? Choisissez celui à lire. Avant d’imprimer vos étiquettes, comparez les codes du PDF final au contenu de votre CSV.
 
 [Télécharger sur l’App Store](https://apps.apple.com/app/id6526476285)
 

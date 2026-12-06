@@ -18,7 +18,7 @@ Gib nur die Daten ein, die Empfänger erhalten sollen. QR-Bilder können kopiert
 
 ## QR Tools: QR Code Scanner
 
-QR Tools 1.6.0 · Mehrere QR-Codes auf einer PDF-Seite? Wähle den gewünschten Code direkt aus. Gleiche vor dem Etikettendruck die Codes im fertigen PDF mit deiner CSV-Datei ab.
+QR Tools 1.6.1 · Mehrere QR-Codes auf einer PDF-Seite? Wähle den gewünschten Code direkt aus. Gleiche vor dem Etikettendruck die Codes im fertigen PDF mit deiner CSV-Datei ab.
 
 [App kennenlernen](https://qrtools.luopeike.com/de-DE/qr-tools-app.md)
 

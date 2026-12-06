@@ -18,7 +18,7 @@ Los QR son estáticos. Sustituye el cartel si cambia la contraseña o el enlace.
 
 ## QR Tools: Lector y Generador
 
-QR Tools 1.6.0 · ¿Hay varios códigos QR en una página de un PDF? Elige el que quieres leer. Antes de imprimir etiquetas, compara los códigos del PDF final con los datos de tu CSV.
+QR Tools 1.6.1 · ¿Hay varios códigos QR en una página de un PDF? Elige el que quieres leer. Antes de imprimir etiquetas, compara los códigos del PDF final con los datos de tu CSV.
 
 [Conoce la app](https://qrtools.luopeike.com/es-ES/qr-tools-app.md)
 
