@@ -20,6 +20,7 @@ Maximal 100 Codes und 1 MB CSV. Acht Etiketten pro Blatt. Vor der Verteilung ein
 
 Bei Avery 5160 im US-Letter-Format am ersten freien Etikett fortsetzen. Die Druckprüfung liest jede belegte Position im fertigen PDF und vergleicht sie mit der CSV-Zeile.
 
+[Im App Store laden](https://apps.apple.com/app/id6526476285?ppid=9a891052-90c5-4234-b1d6-a696709f57d5&ct=web_batch_de&mt=8)
 [App kennenlernen](https://qrtools.luopeike.com/de-DE/qr-tools-app.md)
 
 ## Weitere QR-Tools

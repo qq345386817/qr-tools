@@ -4,6 +4,8 @@ import { readFile } from 'node:fs/promises';
 import { parse } from 'parse5';
 import { locales } from '../src/locales.mjs';
 import { appLocales } from '../src/app-locales.mjs';
+import { CPP_IDS, PAGE_TO_CPP } from '../src/cpp-links.mjs';
+import { localizedGuideSlugs } from '../scripts/localized-guides.mjs';
 import { sitemapURLs } from '../scripts/submit-indexnow.mjs';
 
 function find(node, predicate) {
@@ -37,6 +39,14 @@ test('native App pages, visible copy and agent documents agree in every language
     assert.equal(entity.featureList.length, 6);
     assert.ok(source.includes('https://dl.qrtools.luopeike.com/QRTools-1.6.1.apk'), `${code}: Android APK link on app page`);
     assert.ok(markdown.includes('https://dl.qrtools.luopeike.com/QRTools-1.6.1.apk'), `${code}: Android APK link in app markdown`);
+    for (const [cppKey, ppid] of Object.entries(CPP_IDS)) {
+      assert.ok(source.includes(`ppid=${ppid}`), `${code}: app page links CPP ${cppKey}`);
+    }
+    for (const [slug, seoKey] of [['qr-code-reader', 'reader'], ['bulk-qr-code-generator', 'batch'], ['wifi-qr-code-generator', 'wifi'], ['printable-qr-code-sign', 'sign'], ['calendar-event-qr-code-generator', 'calendar'], ['contact-qr-code-generator', 'contact']]) {
+      const expectedPpid = CPP_IDS[PAGE_TO_CPP[seoKey]];
+      const toolHtml = await readFile(`${locale.path}${slug}.html`, 'utf8');
+      assert.ok(toolHtml.includes(`ppid=${expectedPpid}`), `${code}/${slug}: binds approved CPP ${PAGE_TO_CPP[seoKey]}`);
+    }
     assert.ok(entity.description.includes('1.6.1'));
     assert.ok(entity.featureList.some((feature) => feature.includes('Avery 5160')));
     assert.ok(markdown.includes('localhost') && markdown.includes('29') && markdown.includes('30'));
@@ -61,4 +71,17 @@ test('IndexNow is limited to this website and its canonical HTML sitemap', async
   for (const bad of ['https://example.com/', 'http://qrtools.luopeike.com/', 'https://qrtools.luopeike.com/index.md', 'https://qrtools.luopeike.com/?a=1']) assert.throws(() => sitemapURLs(`<urlset><url><loc>${bad}</loc></url></urlset>`, config.host));
   assert.throws(() => sitemapURLs('<urlset/>', config.host));
   assert.deepEqual(sitemapURLs('<urlset><url><loc>https://qrtools.luopeike.com/</loc></url></urlset>', config.host), ['https://qrtools.luopeike.com/']);
+});
+
+test('localized JP and DE Safari handoff guides exist, are in sitemap, and bind cleanHandoff CPP', async () => {
+  const sitemap = sitemapURLs(await readFile('sitemap.xml', 'utf8'), 'qrtools.luopeike.com');
+  for (const dir of ['ja/', 'de-DE/']) {
+    for (const slug of localizedGuideSlugs) {
+      const canonical = `https://qrtools.luopeike.com/${dir}${slug}`;
+      assert.ok(sitemap.includes(canonical), `sitemap includes ${canonical}`);
+      const html = await readFile(`${dir}${slug}.html`, 'utf8');
+      assert.ok(html.includes(`ppid=${CPP_IDS.cleanHandoff}`), `${dir}${slug} binds cleanHandoff CPP`);
+      assert.ok(html.includes('hreflang="ja"') && html.includes('hreflang="de"'), `${dir}${slug} has hreflang alternates`);
+    }
+  }
 });

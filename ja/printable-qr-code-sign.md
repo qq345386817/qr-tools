@@ -18,8 +18,9 @@ QRは静的です。パスワードやリンクが変わったら案内板を交
 
 ## QR Tools QRコードリーダー・作成
 
-QR Tools 1.6.1 · PDFの案内状にQRコードがいくつも並んでいても、スクリーンショットは不要。ページを開いて読みたいコードを選べます。ラベルを印刷する前に、完成したPDFをCSVと照合することもできます。
+ゲストWi-Fi・メニュー・イベント用の印刷QRサインを見出し付きで作成。全画面表示、PNG保存、そのままA4/Letter印刷に対応。
 
+[App Storeでダウンロード](https://apps.apple.com/app/id6526476285?ppid=c774f889-5300-4757-baef-0bd9090b7acf&ct=web_sign_ja&mt=8)
 [Appについて](https://qrtools.luopeike.com/ja/qr-tools-app.md)
 
 ## その他のQRツール

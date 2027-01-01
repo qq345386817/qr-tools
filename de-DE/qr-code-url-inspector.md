@@ -18,8 +18,9 @@ Nur Strukturprüfung, keine Reputationsabfrage. Links öffnen nie automatisch. U
 
 ## QR Tools: QR Code Scanner
 
-QR Tools 1.6.1 · Mehrere QR-Codes auf einer PDF-Seite? Wähle den gewünschten Code direkt aus. Gleiche vor dem Etikettendruck die Codes im fertigen PDF mit deiner CSV-Datei ab.
+Auf einer PDF-Seite oder in einem Foto den gewünschten QR-Code anhand seiner Nummer wählen und vor dem Öffnen das Ziel prüfen.
 
+[Im App Store laden](https://apps.apple.com/app/id6526476285?ppid=d5a2b523-b940-4030-9f8a-a05e512748ef&ct=web_inspect_de&mt=8)
 [App kennenlernen](https://qrtools.luopeike.com/de-DE/qr-tools-app.md)
 
 ## Weitere QR-Tools

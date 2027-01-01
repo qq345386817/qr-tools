@@ -18,8 +18,9 @@ Seule la structure est examinée, pas la réputation. Les liens ne s’ouvrent j
 
 ## QR Tools: Lecteur de QR Code
 
-QR Tools 1.6.1 · Plusieurs QR codes sur une page PDF ? Choisissez celui à lire. Avant d’imprimer vos étiquettes, comparez les codes du PDF final au contenu de votre CSV.
+Sur une page de PDF ou une photo, choisissez un code QR par son numéro et vérifiez sa destination avant de l’ouvrir.
 
+[Télécharger sur l’App Store](https://apps.apple.com/app/id6526476285?ppid=d5a2b523-b940-4030-9f8a-a05e512748ef&ct=web_inspect_fr&mt=8)
 [Découvrir l’app](https://qrtools.luopeike.com/fr-FR/qr-tools-app.md)
 
 ## Autres outils QR

@@ -24,6 +24,7 @@ Collez l’URL de la page sur le site. Les extensions Safari et Chrome récupèr
 
 QR Tools 1.6.1 · Plusieurs QR codes sur une page PDF ? Choisissez celui à lire. Avant d’imprimer vos étiquettes, comparez les codes du PDF final au contenu de votre CSV.
 
+[Télécharger sur l’App Store](https://apps.apple.com/app/id6526476285?ppid=e29cdde7-4cf1-4cd8-aff9-c8af271576b8&ct=web_home_fr&mt=8)
 [Découvrir l’app](https://qrtools.luopeike.com/fr-FR/qr-tools-app.md)
 
 ## Autres outils QR

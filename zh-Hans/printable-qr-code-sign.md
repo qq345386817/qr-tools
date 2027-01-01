@@ -18,8 +18,9 @@
 
 ## QR Tools 二维码扫描与生成
 
-QR Tools 1.6.1 · 活动手册里有好几个二维码？直接打开 PDF，翻到那一页，点选要读的码。批量印标签前，还可以逐格核对成品 PDF 和 CSV 里的内容。
+一键制作访客 Wi-Fi、餐厅菜单与活动入口标牌，添加标题与说明，支持全屏亮码、保存 PNG 或离线打印 PDF。
 
+[在 App Store 下载](https://apps.apple.com/app/id6526476285?ppid=c774f889-5300-4757-baef-0bd9090b7acf&ct=web_sign_zh-Hans&mt=8)
 [了解 App](https://qrtools.luopeike.com/zh-Hans/qr-tools-app.md)
 
 ## 更多二维码工具

@@ -20,6 +20,7 @@ PNG, JPEG, GIF, WebP, BMP 이미지 또는 카메라에서 QR을 읽으세요. �
 
 PDF 페이지나 사진에 QR 코드가 여러 개 있으면 번호로 선택한 뒤 목적지를 확인하고 열 수 있습니다.
 
+[App Store에서 다운로드](https://apps.apple.com/app/id6526476285?ppid=d5a2b523-b940-4030-9f8a-a05e512748ef&ct=web_reader_ko&mt=8)
 [앱 알아보기](https://qrtools.luopeike.com/ko/qr-tools-app.md)
 
 ## 다른 QR 도구

@@ -20,6 +20,7 @@ Máximo 100 códigos y CSV de 1 MB. Ocho etiquetas por hoja. Prueba una etiqueta
 
 En hojas Avery 5160 de tamaño carta (US Letter), indica la primera casilla libre. Antes de imprimir, la app lee cada casilla ocupada del PDF final y la compara con su fila del CSV.
 
+[Descargar en el App Store](https://apps.apple.com/app/id6526476285?ppid=9a891052-90c5-4234-b1d6-a696709f57d5&ct=web_batch_es&mt=8)
 [Conoce la app](https://qrtools.luopeike.com/es-ES/qr-tools-app.md)
 
 ## Más herramientas QR

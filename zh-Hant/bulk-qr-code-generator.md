@@ -20,6 +20,7 @@
 
 使用 US Letter 的 Avery 5160 標籤紙時，可從第一個空位接續列印。列印前逐格讀取最終 PDF，並與對應的 CSV 資料列比對。
 
+[在 App Store 下載](https://apps.apple.com/app/id6526476285?ppid=9a891052-90c5-4234-b1d6-a696709f57d5&ct=web_batch_zh-Hant&mt=8)
 [瞭解 App](https://qrtools.luopeike.com/zh-Hant/qr-tools-app.md)
 
 ## 更多 QR 工具

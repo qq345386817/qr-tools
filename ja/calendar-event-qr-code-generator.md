@@ -18,8 +18,9 @@ QRはGoogleカレンダーの予定入力画面を開きます。予定は自動
 
 ## QR Tools QRコードリーダー・作成
 
-QR Tools 1.6.1 · PDFの案内状にQRコードがいくつも並んでいても、スクリーンショットは不要。ページを開いて読みたいコードを選べます。ラベルを印刷する前に、完成したPDFをCSVと照合することもできます。
+タイムゾーン対応のカレンダー予定QR・ICSファイルと名刺vCard QRを端末内で作成。システムカレンダー追加やPNG/SVG保存に対応。
 
+[App Storeでダウンロード](https://apps.apple.com/app/id6526476285?ppid=d445d2b8-6506-4d0f-8357-8159ed3c1332&ct=web_calendar_ja&mt=8)
 [Appについて](https://qrtools.luopeike.com/ja/qr-tools-app.md)
 
 ## その他のQRツール

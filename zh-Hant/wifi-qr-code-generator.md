@@ -18,8 +18,9 @@ QR Code 包含網路名稱、安全類型和密碼，也可包含隱藏網路標
 
 ## QR Tools: QRCode 掃描器
 
-QR Tools 1.6.1 · 活動手冊裡有好幾個 QR Code？直接開啟 PDF，翻到該頁就能點選要讀的碼。大量列印標籤前，也能逐格核對輸出的 PDF 與 CSV 內容。
+輕鬆製作訪客 Wi-Fi、菜單與活動入場標牌，加上標題與說明，支援全螢幕顯示、儲存 PNG 或離線列印 PDF。
 
+[在 App Store 下載](https://apps.apple.com/app/id6526476285?ppid=c774f889-5300-4757-baef-0bd9090b7acf&ct=web_wifi_zh-Hant&mt=8)
 [瞭解 App](https://qrtools.luopeike.com/zh-Hant/qr-tools-app.md)
 
 ## 更多 QR 工具

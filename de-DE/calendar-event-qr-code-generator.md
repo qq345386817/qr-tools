@@ -18,8 +18,9 @@ Der QR öffnet eine Google-Kalender-Vorlage, keinen gespeicherten Termin. ICS ka
 
 ## QR Tools: QR Code Scanner
 
-QR Tools 1.6.1 · Mehrere QR-Codes auf einer PDF-Seite? Wähle den gewünschten Code direkt aus. Gleiche vor dem Etikettendruck die Codes im fertigen PDF mit deiner CSV-Datei ab.
+Kalendertermine als QR-Code und ICS-Datei mit exakter Zeitzone sowie Visitenkarten-vCard-QR-Codes komplett offline auf dem Gerät erstellen.
 
+[Im App Store laden](https://apps.apple.com/app/id6526476285?ppid=d445d2b8-6506-4d0f-8357-8159ed3c1332&ct=web_calendar_de&mt=8)
 [App kennenlernen](https://qrtools.luopeike.com/de-DE/qr-tools-app.md)
 
 ## Weitere QR-Tools

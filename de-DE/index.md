@@ -24,6 +24,7 @@ Füge die Seiten-URL auf der Website ein. Die Safari- und Chrome-Erweiterungen e
 
 QR Tools 1.6.1 · Mehrere QR-Codes auf einer PDF-Seite? Wähle den gewünschten Code direkt aus. Gleiche vor dem Etikettendruck die Codes im fertigen PDF mit deiner CSV-Datei ab.
 
+[Im App Store laden](https://apps.apple.com/app/id6526476285?ppid=e29cdde7-4cf1-4cd8-aff9-c8af271576b8&ct=web_home_de&mt=8)
 [App kennenlernen](https://qrtools.luopeike.com/de-DE/qr-tools-app.md)
 
 ## Weitere QR-Tools

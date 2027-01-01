@@ -18,8 +18,9 @@
 
 ## QR Tools 二维码扫描与生成
 
-QR Tools 1.6.1 · 活动手册里有好几个二维码？直接打开 PDF，翻到那一页，点选要读的码。批量印标签前，还可以逐格核对成品 PDF 和 CSV 里的内容。
+翻到 PDF 中的一页，或导入一张图片，按编号选择二维码，查看目标后再决定是否打开。
 
+[在 App Store 下载](https://apps.apple.com/app/id6526476285?ppid=d5a2b523-b940-4030-9f8a-a05e512748ef&ct=web_inspect_zh-Hans&mt=8)
 [了解 App](https://qrtools.luopeike.com/zh-Hans/qr-tools-app.md)
 
 ## 更多二维码工具

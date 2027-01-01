@@ -24,6 +24,7 @@ PNG는 이미지 공유와 문서에, 크기를 바꿔도 선명한 SVG는 인�
 
 QR Tools 1.6.1 · 안내문 PDF에 QR 코드가 여러 개 있어도 화면을 캡처할 필요가 없습니다. 페이지에서 읽을 코드를 고르세요. 라벨을 인쇄하기 전에는 완성된 PDF의 각 코드를 CSV 원본과 대조할 수 있습니다.
 
+[App Store에서 다운로드](https://apps.apple.com/app/id6526476285?ppid=e29cdde7-4cf1-4cd8-aff9-c8af271576b8&ct=web_home_ko&mt=8)
 [앱 알아보기](https://qrtools.luopeike.com/ko/qr-tools-app.md)
 
 ## 다른 QR 도구

@@ -18,8 +18,9 @@
 
 ## QR Tools 二维码扫描与生成
 
-QR Tools 1.6.1 · 活动手册里有好几个二维码？直接打开 PDF，翻到那一页，点选要读的码。批量印标签前，还可以逐格核对成品 PDF 和 CSV 里的内容。
+本地创建带时区的日历事件二维码与 ICS 文件（可直接加入系统日历），以及 vCard 联系人名片二维码，无需云端。
 
+[在 App Store 下载](https://apps.apple.com/app/id6526476285?ppid=d445d2b8-6506-4d0f-8357-8159ed3c1332&ct=web_contact_zh-Hans&mt=8)
 [了解 App](https://qrtools.luopeike.com/zh-Hans/qr-tools-app.md)
 
 ## 更多二维码工具

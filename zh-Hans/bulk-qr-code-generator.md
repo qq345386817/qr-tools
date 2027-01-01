@@ -20,6 +20,7 @@
 
 使用 US Letter 的 Avery 5160 标签纸时，可从首个空格续排。印前检查逐格读取最终 PDF，并与对应的 CSV 行比较。
 
+[在 App Store 下载](https://apps.apple.com/app/id6526476285?ppid=9a891052-90c5-4234-b1d6-a696709f57d5&ct=web_batch_zh-Hans&mt=8)
 [了解 App](https://qrtools.luopeike.com/zh-Hans/qr-tools-app.md)
 
 ## 更多二维码工具

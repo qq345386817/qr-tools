@@ -18,8 +18,9 @@ Incluye solo los datos que quieras dar al destinatario. Cualquiera con la imagen
 
 ## QR Tools: Lector y Generador
 
-QR Tools 1.6.1 · ¿Hay varios códigos QR en una página de un PDF? Elige el que quieres leer. Antes de imprimir etiquetas, compara los códigos del PDF final con los datos de tu CSV.
+Crea códigos QR de eventos de calendario con archivo ICS (zona horaria explícita) y tarjetas de contacto vCard totalmente en tu dispositivo.
 
+[Descargar en el App Store](https://apps.apple.com/app/id6526476285?ppid=d445d2b8-6506-4d0f-8357-8159ed3c1332&ct=web_contact_es&mt=8)
 [Conoce la app](https://qrtools.luopeike.com/es-ES/qr-tools-app.md)
 
 ## Más herramientas QR

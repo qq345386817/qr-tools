@@ -18,8 +18,9 @@ QR-Daten sind statisch. Bei geändertem Passwort oder Link das Schild ersetzen. 
 
 ## QR Tools: QR Code Scanner
 
-QR Tools 1.6.1 · Mehrere QR-Codes auf einer PDF-Seite? Wähle den gewünschten Code direkt aus. Gleiche vor dem Etikettendruck die Codes im fertigen PDF mit deiner CSV-Datei ab.
+Druckfertige Gäste-WLAN-, Speisekarten- und Event-QR-Schilder mit Titel und Hinweis erstellen – im Vollbild zeigen, als PNG speichern oder als A4-PDF drucken.
 
+[Im App Store laden](https://apps.apple.com/app/id6526476285?ppid=c774f889-5300-4757-baef-0bd9090b7acf&ct=web_sign_de&mt=8)
 [App kennenlernen](https://qrtools.luopeike.com/de-DE/qr-tools-app.md)
 
 ## Weitere QR-Tools

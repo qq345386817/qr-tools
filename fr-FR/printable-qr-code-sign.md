@@ -18,8 +18,9 @@ Les QR sont statiques. Remplacez le panneau si le mot de passe ou le lien change
 
 ## QR Tools: Lecteur de QR Code
 
-QR Tools 1.6.1 · Plusieurs QR codes sur une page PDF ? Choisissez celui à lire. Avant d’imprimer vos étiquettes, comparez les codes du PDF final au contenu de votre CSV.
+Créez des panneaux QR prêts à imprimer pour Wi-Fi invités, menus et événements avec titre et légende : plein écran, PNG ou impression PDF hors ligne.
 
+[Télécharger sur l’App Store](https://apps.apple.com/app/id6526476285?ppid=c774f889-5300-4757-baef-0bd9090b7acf&ct=web_sign_fr&mt=8)
 [Découvrir l’app](https://qrtools.luopeike.com/fr-FR/qr-tools-app.md)
 
 ## Autres outils QR

@@ -20,6 +20,7 @@ La cámara es opcional y necesita permiso del navegador en HTTPS. No se solicita
 
 En una página de un PDF o en una foto, elige el código QR por su número y revisa el destino antes de abrirlo.
 
+[Descargar en el App Store](https://apps.apple.com/app/id6526476285?ppid=d5a2b523-b940-4030-9f8a-a05e512748ef&ct=web_reader_es&mt=8)
 [Conoce la app](https://qrtools.luopeike.com/es-ES/qr-tools-app.md)
 
 ## Más herramientas QR

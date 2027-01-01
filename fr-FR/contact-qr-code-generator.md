@@ -18,8 +18,9 @@ Ne saisissez que les informations destinées au destinataire. Toute personne pos
 
 ## QR Tools: Lecteur de QR Code
 
-QR Tools 1.6.1 · Plusieurs QR codes sur une page PDF ? Choisissez celui à lire. Avant d’imprimer vos étiquettes, comparez les codes du PDF final au contenu de votre CSV.
+Créez localement des QR d’événements calendrier avec fichier ICS (fuseau explicite) et des QR de contact vCard sans aucun envoi cloud.
 
+[Télécharger sur l’App Store](https://apps.apple.com/app/id6526476285?ppid=d445d2b8-6506-4d0f-8357-8159ed3c1332&ct=web_contact_fr&mt=8)
 [Découvrir l’app](https://qrtools.luopeike.com/fr-FR/qr-tools-app.md)
 
 ## Autres outils QR

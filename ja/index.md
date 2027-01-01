@@ -24,6 +24,7 @@ PNGは画像共有や文書に、拡大しても鮮明なSVGは印刷に適し�
 
 QR Tools 1.6.1 · PDFの案内状にQRコードがいくつも並んでいても、スクリーンショットは不要。ページを開いて読みたいコードを選べます。ラベルを印刷する前に、完成したPDFをCSVと照合することもできます。
 
+[App Storeでダウンロード](https://apps.apple.com/app/id6526476285?ppid=e29cdde7-4cf1-4cd8-aff9-c8af271576b8&ct=web_home_ja&mt=8)
 [Appについて](https://qrtools.luopeike.com/ja/qr-tools-app.md)
 
 ## その他のQRツール

@@ -18,8 +18,9 @@ QR 開啟 Google 日曆活動填寫頁，並非已儲存活動。ICS 可匯入�
 
 ## QR Tools: QRCode 掃描器
 
-QR Tools 1.6.1 · 活動手冊裡有好幾個 QR Code？直接開啟 PDF，翻到該頁就能點選要讀的碼。大量列印標籤前，也能逐格核對輸出的 PDF 與 CSV 內容。
+在本機建立具明確時區的日曆活動 QR Code 與 ICS 檔，以及 vCard 聯絡人名片 QR Code，全程不上傳雲端。
 
+[在 App Store 下載](https://apps.apple.com/app/id6526476285?ppid=d445d2b8-6506-4d0f-8357-8159ed3c1332&ct=web_calendar_zh-Hant&mt=8)
 [瞭解 App](https://qrtools.luopeike.com/zh-Hant/qr-tools-app.md)
 
 ## 更多 QR 工具

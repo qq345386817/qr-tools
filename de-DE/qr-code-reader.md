@@ -20,6 +20,7 @@ Die Kamera ist optional und erfordert eine Browserberechtigung auf HTTPS. Audio 
 
 Auf einer PDF-Seite oder in einem Foto den gewünschten QR-Code anhand seiner Nummer wählen und vor dem Öffnen das Ziel prüfen.
 
+[Im App Store laden](https://apps.apple.com/app/id6526476285?ppid=d5a2b523-b940-4030-9f8a-a05e512748ef&ct=web_reader_de&mt=8)
 [App kennenlernen](https://qrtools.luopeike.com/de-DE/qr-tools-app.md)
 
 ## Weitere QR-Tools

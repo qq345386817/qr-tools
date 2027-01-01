@@ -18,8 +18,9 @@
 
 ## QR Tools: QRCode 掃描器
 
-QR Tools 1.6.1 · 活動手冊裡有好幾個 QR Code？直接開啟 PDF，翻到該頁就能點選要讀的碼。大量列印標籤前，也能逐格核對輸出的 PDF 與 CSV 內容。
+翻到 PDF 的某一頁，或匯入一張圖片，按編號選擇 QR 碼，先檢視目的地再決定是否開啟。
 
+[在 App Store 下載](https://apps.apple.com/app/id6526476285?ppid=d5a2b523-b940-4030-9f8a-a05e512748ef&ct=web_inspect_zh-Hant&mt=8)
 [瞭解 App](https://qrtools.luopeike.com/zh-Hant/qr-tools-app.md)
 
 ## 更多 QR 工具

@@ -20,6 +20,7 @@ Camera scanning is optional and requires browser permission on HTTPS. Audio is n
 
 Pick a numbered QR code on a PDF page or in a photo and review its destination before opening it.
 
+[Download on the App Store](https://apps.apple.com/app/id6526476285?ppid=d5a2b523-b940-4030-9f8a-a05e512748ef&ct=web_reader_en&mt=8)
 [Explore the App](https://qrtools.luopeike.com/qr-tools-app.md)
 
 ## More QR tools

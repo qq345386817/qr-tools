@@ -20,6 +20,7 @@
 
 翻到 PDF 的某一頁，或匯入一張圖片，按編號選擇 QR 碼，先檢視目的地再決定是否開啟。
 
+[在 App Store 下載](https://apps.apple.com/app/id6526476285?ppid=d5a2b523-b940-4030-9f8a-a05e512748ef&ct=web_reader_zh-Hant&mt=8)
 [瞭解 App](https://qrtools.luopeike.com/zh-Hant/qr-tools-app.md)
 
 ## 更多 QR 工具

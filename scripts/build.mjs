@@ -12,6 +12,8 @@ import { buildDesignTokens } from './design-tokens.mjs';
 import { appLocales, androidLocales } from '../src/app-locales.mjs';
 import { showcaseLocales } from '../src/showcase-locales.mjs';
 import { buildAppPages, appSlug, androidApkURL } from './app-pages.mjs';
+import { pageAppStoreUrl } from '../src/cpp-links.mjs';
+import { buildLocalizedGuides, localizedGuideLinks } from './localized-guides.mjs';
 
 const root = resolve(import.meta.dirname, '..');
 const origin = 'https://qrtools.luopeike.com';
@@ -29,14 +31,22 @@ const tokenVersion = await version('style/tokens.css');
 const baseVersion = await version('style/base.css');
 
 function nativePromo(app, page) {
-  return ({ reader: app.readerPromo, batch: app.batchPromo })[page.seoKey] ?? app.description;
+  return ({
+    reader: app.readerPromo,
+    inspect: app.readerPromo,
+    batch: app.batchPromo,
+    wifi: app.wifiSignPromo,
+    sign: app.wifiSignPromo,
+    calendar: app.calendarContactPromo,
+    contact: app.calendarContactPromo,
+  })[page.seoKey] ?? app.description;
 }
 
 function brandMark(prefix) {
   return `<span class="brand-mark" aria-hidden="true"><img src="${prefix}favicon/apple-touch-icon.png" width="36" height="36" alt=""><i class="bm-c bm-tl"></i><i class="bm-c bm-tr"></i><i class="bm-c bm-bl"></i><i class="bm-c bm-br"></i></span>`;
 }
 
-function renderHomeShowcase(code, locale, showcase, prefix) {
+function renderHomeShowcase(code, locale, showcase, prefix, pageStoreURL) {
   const { hero, duo, story } = showcase;
   const pdfChapter = story.chapters[0];
   const batchChapter = story.chapters[1];
@@ -58,7 +68,7 @@ function renderHomeShowcase(code, locale, showcase, prefix) {
           <p class="hero-sub">${escape(hero.sub)}</p>
           <div class="hero-actions">
             <a class="primary-button hero-cta" href="#studio" data-focus-studio>${icon('qr-code')}<span>${escape(hero.primaryCta)}</span>${icon('arrow-right')}</a>
-            <a class="store-pill" href="${appStoreURL}"><img src="${prefix}images/app-store-icon.svg" alt="" width="20" height="20"><span>${escape(hero.secondaryCta)}</span></a>
+            <a class="store-pill" href="${pageStoreURL}"><img src="${prefix}images/app-store-icon.svg" alt="" width="20" height="20"><span>${escape(hero.secondaryCta)}</span></a>
             <span class="android-cta-wrap"><a class="store-pill store-pill--android" href="${androidApkURL}" download="QRTools-1.6.1.apk"><img src="${prefix}images/android-icon.svg" alt="" width="18" height="18"><span>${escape(androidLocales[code].cta)}</span></a><span class="cta-qr-popover" aria-hidden="true">${androidApkQrSvg}<span class="cta-qr-caption">${escape(androidLocales[code].qrCaption)}</span></span></span>
             <a class="ghost-link" href="${chromeStoreURL}"><img src="${prefix}images/chrome-web-store-icon.svg" alt="" width="18" height="18"><span>${escape(hero.chromeCta)}</span>${icon('arrow-up-right')}</a>
           </div>
@@ -272,10 +282,13 @@ function renderPage(code, locale, page) {
     sms: field('phone', 'tel', { required: true, autocomplete: 'tel' }) + field('message', 'textarea'),
     contact: `<div class="field-grid">${field('firstName', 'text', { required: true, autocomplete: 'given-name' })}${field('lastName', 'text', { autocomplete: 'family-name' })}${field('phone', 'tel', { id: 'contact-phone', autocomplete: 'tel' })}${field('email', 'email', { id: 'contact-email', autocomplete: 'email' })}${field('company', 'text', { autocomplete: 'organization' })}${field('website', 'url')}</div>`,
   };
-  const staticGuideLinks = [
-    ['current-safari-tab-qr-code', 'Current Safari tab to QR'], ['send-desktop-link-to-iphone', 'Send a desktop link to iPhone'],
-    ['clean-tracking-links-before-sharing', 'Clean tracking links'], ['safari-extension-qr-code-generator', 'QR Tools in Safari'],
-  ];
+  const staticGuideLinks = code === 'en'
+    ? [
+        ['current-safari-tab-qr-code', 'Current Safari tab to QR'], ['send-desktop-link-to-iphone', 'Send a desktop link to iPhone'],
+        ['clean-tracking-links-before-sharing', 'Clean tracking links'], ['safari-extension-qr-code-generator', 'QR Tools in Safari'],
+      ]
+    : (localizedGuideLinks[code] ?? []);
+  const pageStoreURL = pageAppStoreUrl(page.seoKey, code);
   const selected = page.type;
   const links = pages.filter((entry) => entry.slug && entry.slug !== page.slug).map((entry) => `<a href="${entry.slug}"><span>${escape(ui[entry.titleKey])}</span>${icon('arrow-up-right')}</a>`).join('');
   const schema = { '@context': 'https://schema.org', '@graph': [
@@ -292,8 +305,8 @@ function renderPage(code, locale, page) {
     ...(isHome ? { showcase: { duo: showcase.duo, story: showcase.story } } : {}),
   }).replace(/</g, '\\u003c');
   const headerNav = isHome
-    ? `<a class="nav-anchor" href="#try-it">${escape(showcase.nav.tryIt)}</a><a class="nav-anchor" href="#workflows">${escape(showcase.nav.workflows)}</a><a class="nav-anchor" href="#studio">${escape(showcase.nav.studio)}</a><a href="/${locale.path}${appSlug}">${escape(showcase.nav.app)}</a><a href="help">${escape(ui.help)}</a><a class="store-link" href="${appStoreURL}"><img src="${prefix}images/app-store-icon.svg" alt="" width="17" height="17">App Store</a>`
-    : `<a href="/${locale.path}${appSlug}">${escape(showcase.nav.app)}</a><a href="help">${escape(ui.help)}</a><a class="store-link" href="${appStoreURL}"><img src="${prefix}images/app-store-icon.svg" alt="" width="17" height="17">App Store</a>`;
+    ? `<a class="nav-anchor" href="#try-it">${escape(showcase.nav.tryIt)}</a><a class="nav-anchor" href="#workflows">${escape(showcase.nav.workflows)}</a><a class="nav-anchor" href="#studio">${escape(showcase.nav.studio)}</a><a href="/${locale.path}${appSlug}">${escape(showcase.nav.app)}</a><a href="help">${escape(ui.help)}</a><a class="store-link" href="${pageStoreURL}"><img src="${prefix}images/app-store-icon.svg" alt="" width="17" height="17">App Store</a>`
+    : `<a href="/${locale.path}${appSlug}">${escape(showcase.nav.app)}</a><a href="help">${escape(ui.help)}</a><a class="store-link" href="${pageStoreURL}"><img src="${prefix}images/app-store-icon.svg" alt="" width="17" height="17">App Store</a>`;
   return `<!DOCTYPE html>
 <html lang="${code}">
 <head>
@@ -331,7 +344,7 @@ ${Object.entries(locales).map(([language, entry]) => `  <link rel="alternate" hr
     <label class="language-control"><span class="sr-only">${escape(ui.language)}</span>${icon('globe')}<select id="language" aria-label="${escape(ui.language)}">${Object.entries(locales).map(([language, entry]) => `<option value="/${entry.path}${page.slug}" ${language === code ? 'selected' : ''}>${entry.name}</option>`).join('')}</select></label></nav>
   </div></header>
   <main id="main-content">
-    ${isHome ? renderHomeShowcase(code, locale, showcase, prefix) : ''}
+    ${isHome ? renderHomeShowcase(code, locale, showcase, prefix, pageStoreURL) : ''}
     <section class="studio-section${isHome ? ' studio-section--home' : ''}" id="studio"${isHome ? ' data-reveal' : ''}>
       <div class="container">
         ${isHome
@@ -398,7 +411,7 @@ ${Object.entries(locales).map(([language, entry]) => `  <link rel="alternate" hr
               <p class="app-band-desc">${escape(nativePromo(app, page))}</p>
               <div class="ecosystem-chips"><span>${icon('check')}${escape(showcase.ecosystem.safariBadge)}</span><span>${icon('check')}${escape(androidLocales[code].badge)}</span><span>${icon('check')}${escape(showcase.ecosystem.chromeBadge)}</span></div>
               <div class="app-band-actions">
-                <a class="ecosystem-btn-primary" href="${appStoreURL}"><img src="${prefix}images/app-store-icon.svg" width="19" height="19" alt=""><span>${escape(app.download)}</span></a>
+                <a class="ecosystem-btn-primary" href="${pageStoreURL}"><img src="${prefix}images/app-store-icon.svg" width="19" height="19" alt=""><span>${escape(app.download)}</span></a>
                 <a class="ecosystem-btn-secondary" href="${androidApkURL}" download="QRTools-1.6.1.apk"><img src="${prefix}images/android-icon.svg" width="18" height="18" alt=""><span>${escape(androidLocales[code].download)}</span></a>
                 <a class="ecosystem-btn-secondary" href="${chromeStoreURL}"><img src="${prefix}images/chrome-web-store-icon.svg" width="18" height="18" alt=""><span>${escape(showcase.ecosystem.chromeCta)}</span></a>
                 <a class="ecosystem-link" href="/${locale.path}${appSlug}"><span>${escape(app.learnMore)}</span>${icon('arrow-up-right')}</a>
@@ -408,10 +421,10 @@ ${Object.entries(locales).map(([language, entry]) => `  <link rel="alternate" hr
               <div class="bezel-frame"><img src="${prefix}images/app/${code}.png" width="330" height="717" alt="${escape(app.imageAlt)}" loading="lazy"></div>
             </div>
           </section>`
-        : `<section class="app-band" data-reveal><img src="${prefix}favicon/apple-touch-icon.png" width="56" height="56" alt=""><div><h2>${escape(app.name)}</h2><p>${escape(nativePromo(app, page))}</p><a href="/${locale.path}${appSlug}">${escape(app.learnMore)}${icon('arrow-up-right')}</a></div><a class="secondary-button" href="${appStoreURL}"><img src="${prefix}images/app-store-icon.svg" width="20" height="20" alt="">App Store${icon('arrow-up-right')}</a></section>`}
+        : `<section class="app-band" data-reveal><img src="${prefix}favicon/apple-touch-icon.png" width="56" height="56" alt=""><div><h2>${escape(app.name)}</h2><p>${escape(nativePromo(app, page))}</p><a href="/${locale.path}${appSlug}">${escape(app.learnMore)}${icon('arrow-up-right')}</a></div><div class="app-band-sub-actions"><a class="secondary-button" href="${pageStoreURL}"><img src="${prefix}images/app-store-icon.svg" width="20" height="20" alt="">App Store${icon('arrow-up-right')}</a><a class="secondary-button" href="${androidApkURL}" download="QRTools-1.6.1.apk"><img src="${prefix}images/android-icon.svg" width="18" height="18" alt="">${escape(androidLocales[code].cta)}</a></div></section>`}
       <section class="qr-questions" aria-labelledby="questions-heading"><h2 id="questions-heading">${escape(seo[code].faqHeading)}</h2>${content.questions.map(([question, answer]) => `<details><summary>${escape(question)}</summary><p>${escape(answer)}</p></details>`).join('')}</section>
-      <section class="tool-links"><h2>${escape(ui.guides)}</h2><div>${links}<a href="${chromeStoreURL}"><span>${escape(ui.chrome)}</span>${icon('arrow-up-right')}</a>${code === 'en' ? staticGuideLinks.map(([slug, text]) => `<a href="${slug}"><span>${escape(text)}</span>${icon('arrow-up-right')}</a>`).join('') : ''}</div></section>
-      <noscript><p>${escape(ui.notSupported)}</p><a href="${appStoreURL}">App Store</a></noscript>
+      <section class="tool-links"><h2>${escape(ui.guides)}</h2><div>${links}<a href="${chromeStoreURL}"><span>${escape(ui.chrome)}</span>${icon('arrow-up-right')}</a>${staticGuideLinks.map(([slug, text]) => `<a href="${slug}"><span>${escape(text)}</span>${icon('arrow-up-right')}</a>`).join('')}</div></section>
+      <noscript><p>${escape(ui.notSupported)}</p><a href="${pageStoreURL}">App Store</a></noscript>
     </div>
   </main>
   <footer class="container site-footer"><div class="footer-links"><a href="help">${escape(ui.help)}</a><a href="support">${escape(ui.support)}</a><a href="privacy-policy">${escape(ui.privacy)}</a><a href="/${locale.path}${appSlug}">${escape(showcase.nav.app)}</a><span>QR Tools</span></div><nav class="locale-links" aria-label="${escape(ui.language)}">${Object.entries(locales).map(([language, entry]) => `<a href="/${entry.path}${page.slug}" hreflang="${language}" ${language === code ? 'aria-current="page"' : ''}>${entry.name}</a>`).join('')}</nav></footer>
@@ -429,7 +442,8 @@ for (const [code, locale] of Object.entries(locales)) {
     const canonical = `${origin}/${locale.path}${page.slug}`;
     const related = pages.filter((entry) => entry.slug && entry.slug !== page.slug).map((entry) => `- [${locale.ui[entry.titleKey]}](${origin}/${locale.path}${entry.slug}.md)`).join('\n');
     const app = appLocales[code];
-    const markdown = `# ${content.title}\n\n${content.description}\n\n[${page.titleKey ? locale.ui[page.titleKey] : locale.title}](${canonical})\n\n${content.questions.map(([question, answer]) => `## ${question}\n\n${answer}`).join('\n\n')}\n\n## ${app.name}\n\n${nativePromo(app, page)}\n\n[${app.learnMore}](${origin}/${locale.path}${appSlug}.md)\n\n## ${locale.ui.guides}\n\n${related}\n\n---\n\nQR Tools: ${origin}/\nCanonical page: ${canonical}\nLanguage: ${code}\n`;
+    const pageStoreURL = pageAppStoreUrl(page.seoKey, code);
+    const markdown = `# ${content.title}\n\n${content.description}\n\n[${page.titleKey ? locale.ui[page.titleKey] : locale.title}](${canonical})\n\n${content.questions.map(([question, answer]) => `## ${question}\n\n${answer}`).join('\n\n')}\n\n## ${app.name}\n\n${nativePromo(app, page)}\n\n[${app.download}](${pageStoreURL})\n[${app.learnMore}](${origin}/${locale.path}${appSlug}.md)\n\n## ${locale.ui.guides}\n\n${related}\n\n---\n\nQR Tools: ${origin}/\nCanonical page: ${canonical}\nLanguage: ${code}\n`;
     await writeFile(resolve(root, `${locale.path}${page.slug || 'index'}.md`), markdown);
   }
   const [heading, message] = notFound[code];
@@ -440,6 +454,7 @@ for (const [code, locale] of Object.entries(locales)) {
 }
 
 await updateLegacySeo(root, locales, pages, escape, { tokenVersion, baseVersion });
+const localizedGuideUrls = await buildLocalizedGuides(root, escape, { tokenVersion, baseVersion });
 await buildAppPages(root, locales, escape, { stylesheetVersion, tokenVersion, androidApkQrSvg });
 
 const markdownPaths = Object.values(locales).flatMap((locale) => pages.map((page) => `/${locale.path}${page.slug || 'index'}.md`));
@@ -490,6 +505,7 @@ const sitemap = await readFile(resolve(root, 'sitemap.xml'), 'utf8');
 const urls = new Set([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]));
 for (const locale of Object.values(locales)) for (const page of pages) urls.add(`${origin}/${locale.path}${page.slug}`);
 for (const locale of Object.values(locales)) urls.add(`${origin}/${locale.path}${appSlug}`);
+for (const guideUrl of localizedGuideUrls) urls.add(guideUrl);
 await writeFile(resolve(root, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[...urls].map((url) => `  <url><loc>${url}</loc></url>`).join('\n')}\n</urlset>\n`);
 
 async function buildAssets() {

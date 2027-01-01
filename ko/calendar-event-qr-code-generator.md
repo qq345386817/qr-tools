@@ -18,8 +18,9 @@ QR는 Google 캘린더 일정 입력 화면을 엽니다. 일정이 자동 저�
 
 ## QR Tools QR코드 스캐너·생성기
 
-QR Tools 1.6.1 · 안내문 PDF에 QR 코드가 여러 개 있어도 화면을 캡처할 필요가 없습니다. 페이지에서 읽을 코드를 고르세요. 라벨을 인쇄하기 전에는 완성된 PDF의 각 코드를 CSV 원본과 대조할 수 있습니다.
+시간대가 지정된 캘린더 일정 QR과 ICS 파일, vCard 연락처 명함 QR을 기기에서 오프라인으로 바로 생성하세요.
 
+[App Store에서 다운로드](https://apps.apple.com/app/id6526476285?ppid=d445d2b8-6506-4d0f-8357-8159ed3c1332&ct=web_calendar_ko&mt=8)
 [앱 알아보기](https://qrtools.luopeike.com/ko/qr-tools-app.md)
 
 ## 다른 QR 도구

@@ -24,6 +24,7 @@ Paste the page URL into the website to create its QR code. The Safari and Chrome
 
 QR Tools 1.6.1 · QR codes in a PDF? Pick the code you need, even when several share a page. For a print run, check the finished label sheet against your CSV before printing.
 
+[Download on the App Store](https://apps.apple.com/app/id6526476285?ppid=e29cdde7-4cf1-4cd8-aff9-c8af271576b8&ct=web_home_en&mt=8)
 [Explore the App](https://qrtools.luopeike.com/qr-tools-app.md)
 
 ## More QR tools

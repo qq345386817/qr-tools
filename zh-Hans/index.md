@@ -24,6 +24,7 @@ PNG 适合图片分享和文档；SVG 放大后仍清晰，适合打印。两种
 
 QR Tools 1.6.1 · 活动手册里有好几个二维码？直接打开 PDF，翻到那一页，点选要读的码。批量印标签前，还可以逐格核对成品 PDF 和 CSV 里的内容。
 
+[在 App Store 下载](https://apps.apple.com/app/id6526476285?ppid=e29cdde7-4cf1-4cd8-aff9-c8af271576b8&ct=web_home_zh-Hans&mt=8)
 [了解 App](https://qrtools.luopeike.com/zh-Hans/qr-tools-app.md)
 
 ## 更多二维码工具

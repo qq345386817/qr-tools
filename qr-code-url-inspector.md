@@ -18,8 +18,9 @@ Only local structure is inspected, not site reputation. Links never open automat
 
 ## QR Tools: QR Code Reader
 
-QR Tools 1.6.1 · QR codes in a PDF? Pick the code you need, even when several share a page. For a print run, check the finished label sheet against your CSV before printing.
+Pick a numbered QR code on a PDF page or in a photo and review its destination before opening it.
 
+[Download on the App Store](https://apps.apple.com/app/id6526476285?ppid=d5a2b523-b940-4030-9f8a-a05e512748ef&ct=web_inspect_en&mt=8)
 [Explore the App](https://qrtools.luopeike.com/qr-tools-app.md)
 
 ## More QR tools

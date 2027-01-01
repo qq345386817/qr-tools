@@ -3,6 +3,8 @@ import { readFile, writeFile, readdir } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { legacyDescriptions } from '../src/legacy-seo.mjs';
 import { websitePrivacy } from '../src/website-privacy.mjs';
+import { cppAppStoreUrl } from '../src/cpp-links.mjs';
+import { localizedGuideSlugs } from './localized-guides.mjs';
 
 const attribute = (node, name) => node.attrs?.find((item) => item.name === name)?.value;
 function flatten(node) {
@@ -73,6 +75,18 @@ export async function updateLegacySeo(root, locales, pages, escape, { tokenVersi
         oldTokens ? { ...oldTokens.sourceCodeLocation, value: tokenLink } : { startOffset: stylesheet.sourceCodeLocation.endOffset, endOffset: stylesheet.sourceCodeLocation.endOffset, value: `\n  ${tokenLink}` }
       ];
       for (const change of replacements.sort((a, b) => b.startOffset - a.startOffset)) html = html.slice(0, change.startOffset) + change.value + html.slice(change.endOffset);
+      // Upgrade generic App Store links in Safari guides & help pages to the approved Clean URL & Handoff CPP
+      const baseSlug = filename.replace(/\.html$/, '');
+      if (localizedGuideSlugs.includes(baseSlug) || baseSlug === 'help' || baseSlug === 'support') {
+        const localeKey = folder ? folder.replace(/\/$/, '').replace(/[^a-zA-Z0-9_-]/g, '_') : 'en';
+        const cppHref = cppAppStoreUrl('cleanHandoff', `web_${baseSlug.replace(/-/g, '_')}_${localeKey}`);
+        html = html.replaceAll('href="https://apps.apple.com/app/id6526476285"', `href="${cppHref}"`);
+      }
+      // Ensure English Safari guide pages cross-link ja and de-DE alternates via hreflang
+      if (!folder && localizedGuideSlugs.includes(baseSlug) && !html.includes(`hreflang="ja"`)) {
+        const altBlock = `  <link rel="alternate" hreflang="en" href="https://qrtools.luopeike.com/${baseSlug}">\n  <link rel="alternate" hreflang="ja" href="https://qrtools.luopeike.com/ja/${baseSlug}">\n  <link rel="alternate" hreflang="de" href="https://qrtools.luopeike.com/de-DE/${baseSlug}">\n  <link rel="alternate" hreflang="x-default" href="https://qrtools.luopeike.com/${baseSlug}">\n`;
+        html = html.replace(`<link rel="canonical" href="https://qrtools.luopeike.com/${baseSlug}">\n`, `<link rel="canonical" href="https://qrtools.luopeike.com/${baseSlug}">\n${altBlock}`);
+      }
       await writeFile(file, html);
     }
   }

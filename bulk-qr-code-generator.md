@@ -20,6 +20,7 @@ The batch is limited to 100 codes and a 1 MB CSV. Printing uses eight labels per
 
 On US Letter Avery 5160 sheets, set the first unused label. Preflight reads each occupied cell in the finished PDF and compares it with its CSV row.
 
+[Download on the App Store](https://apps.apple.com/app/id6526476285?ppid=9a891052-90c5-4234-b1d6-a696709f57d5&ct=web_batch_en&mt=8)
 [Explore the App](https://qrtools.luopeike.com/qr-tools-app.md)
 
 ## More QR tools

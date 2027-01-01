@@ -18,8 +18,9 @@ Solo se examina la estructura, no la reputación. Los enlaces nunca se abren sol
 
 ## QR Tools: Lector y Generador
 
-QR Tools 1.6.1 · ¿Hay varios códigos QR en una página de un PDF? Elige el que quieres leer. Antes de imprimir etiquetas, compara los códigos del PDF final con los datos de tu CSV.
+En una página de un PDF o en una foto, elige el código QR por su número y revisa el destino antes de abrirlo.
 
+[Descargar en el App Store](https://apps.apple.com/app/id6526476285?ppid=d5a2b523-b940-4030-9f8a-a05e512748ef&ct=web_inspect_es&mt=8)
 [Conoce la app](https://qrtools.luopeike.com/es-ES/qr-tools-app.md)
 
 ## Más herramientas QR

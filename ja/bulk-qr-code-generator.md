@@ -20,6 +20,7 @@ CSVから最大100件のQRラベルを一括作成。PNG/SVG ZIPを保存し、A
 
 US LetterのAvery 5160ラベル用紙は、最初の空き位置から再開できます。印刷前に完成したPDFを各位置で読み取り、元のCSV行と照合します。
 
+[App Storeでダウンロード](https://apps.apple.com/app/id6526476285?ppid=9a891052-90c5-4234-b1d6-a696709f57d5&ct=web_batch_ja&mt=8)
 [Appについて](https://qrtools.luopeike.com/ja/qr-tools-app.md)
 
 ## その他のQRツール

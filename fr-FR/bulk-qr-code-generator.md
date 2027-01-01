@@ -20,6 +20,7 @@ Non. Tout est traité dans le navigateur, sans compte ni historique persistant. 
 
 Sur une feuille Avery 5160 au format US Letter, indiquez la première case libre. Avant impression, l’app relit chaque case occupée du PDF final et la compare à la ligne du CSV.
 
+[Télécharger sur l’App Store](https://apps.apple.com/app/id6526476285?ppid=9a891052-90c5-4234-b1d6-a696709f57d5&ct=web_batch_fr&mt=8)
 [Découvrir l’app](https://qrtools.luopeike.com/fr-FR/qr-tools-app.md)
 
 ## Autres outils QR

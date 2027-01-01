@@ -18,8 +18,9 @@ Generate a new Wi-Fi QR code using the new details. The old image does not updat
 
 ## QR Tools: QR Code Reader
 
-QR Tools 1.6.1 · QR codes in a PDF? Pick the code you need, even when several share a page. For a print run, check the finished label sheet against your CSV before printing.
+Design printable guest Wi-Fi, menu and event QR signs with a title and note — display full screen, save PNG or print PDF offline.
 
+[Download on the App Store](https://apps.apple.com/app/id6526476285?ppid=c774f889-5300-4757-baef-0bd9090b7acf&ct=web_wifi_en&mt=8)
 [Explore the App](https://qrtools.luopeike.com/qr-tools-app.md)
 
 ## More QR tools

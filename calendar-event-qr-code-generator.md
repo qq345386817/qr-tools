@@ -18,8 +18,9 @@ The QR opens a Google Calendar event template, not an already saved event. ICS d
 
 ## QR Tools: QR Code Reader
 
-QR Tools 1.6.1 · QR codes in a PDF? Pick the code you need, even when several share a page. For a print run, check the finished label sheet against your CSV before printing.
+Create time-zone-aware Calendar event QR codes with separate ICS files, plus vCard contact QR codes — all generated locally on your device.
 
+[Download on the App Store](https://apps.apple.com/app/id6526476285?ppid=d445d2b8-6506-4d0f-8357-8159ed3c1332&ct=web_calendar_en&mt=8)
 [Explore the App](https://qrtools.luopeike.com/qr-tools-app.md)
 
 ## More QR tools

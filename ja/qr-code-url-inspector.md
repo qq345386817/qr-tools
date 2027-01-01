@@ -18,8 +18,9 @@ QR内容、実際のホスト名、プロトコル、URLパラメーターをロ
 
 ## QR Tools QRコードリーダー・作成
 
-QR Tools 1.6.1 · PDFの案内状にQRコードがいくつも並んでいても、スクリーンショットは不要。ページを開いて読みたいコードを選べます。ラベルを印刷する前に、完成したPDFをCSVと照合することもできます。
+PDFのページや写真に複数のQRコードがあるときは、番号を選び、リンク先を確認してから開けます。
 
+[App Storeでダウンロード](https://apps.apple.com/app/id6526476285?ppid=d5a2b523-b940-4030-9f8a-a05e512748ef&ct=web_inspect_ja&mt=8)
 [Appについて](https://qrtools.luopeike.com/ja/qr-tools-app.md)
 
 ## その他のQRツール

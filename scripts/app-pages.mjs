@@ -2,6 +2,7 @@ import { writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { appLocales, androidLocales } from '../src/app-locales.mjs';
 import { showcaseLocales } from '../src/showcase-locales.mjs';
+import { cppAppStoreUrl, FEATURE_INDEX_TO_CPP } from '../src/cpp-links.mjs';
 
 export const appSlug = 'qr-tools-app';
 export const appStoreURL = 'https://apps.apple.com/app/id6526476285';
@@ -24,6 +25,8 @@ export async function buildAppPages(root, locales, escape, versions) {
       { '@type': 'SoftwareApplication', '@id': `${canonical}#app`, name: app.name, description: app.description, url: canonical, downloadUrl: appStoreURL, installUrl: appStoreURL, operatingSystem: 'iOS, iPadOS, macOS, Android', applicationCategory: 'UtilitiesApplication', inLanguage: code, image: `${origin}${screenshot}`, featureList: app.features.map(([heading, copy]) => `${heading}: ${copy}`) }
     ] };
     const languages = Object.entries(locales).map(([language, item]) => `<a href="/${item.path}${appSlug}" hreflang="${language}" ${language === code ? 'aria-current="page"' : ''}>${escape(item.name)}</a>`).join('');
+    const heroStoreURL = cppAppStoreUrl('offlineStudio', `web_app_hero_${code}`);
+    const safariStoreURL = cppAppStoreUrl('cleanHandoff', `web_app_safari_${code}`);
     const html = `<!DOCTYPE html>
 <html lang="${code}"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -46,7 +49,7 @@ ${Object.entries(locales).map(([language, item]) => `<link rel="alternate" hrefl
     <p class="app-subtitle">${escape(app.subtitle)}</p>
     <p class="app-lead">${escape(app.description)}</p>
     <div class="hero-actions">
-      <a class="primary-button hero-cta" href="${appStoreURL}"><img src="/images/app-store-icon.svg" width="20" height="20" alt=""><span>${escape(app.download)}</span></a>
+      <a class="primary-button hero-cta" href="${heroStoreURL}"><img src="/images/app-store-icon.svg" width="20" height="20" alt=""><span>${escape(app.download)}</span></a>
       <span class="android-cta-wrap"><a class="store-pill store-pill--android" href="${androidApkURL}" download="QRTools-1.6.1.apk"><img src="/images/android-icon.svg" width="18" height="18" alt=""><span>${escape(android.download)}</span></a><span class="cta-qr-popover" aria-hidden="true">${versions.androidApkQrSvg || ''}<span class="cta-qr-caption">${escape(android.qrCaption)}</span></span></span>
       <a class="store-pill" href="${chromeStoreURL}"><img src="/images/chrome-web-store-icon.svg" width="18" height="18" alt=""><span>${escape(eco.chromeCta)}</span></a>
     </div>
@@ -60,10 +63,11 @@ ${Object.entries(locales).map(([language, item]) => `<link rel="alternate" hrefl
     <p class="section-eyebrow">${escape(meta.safariEyebrow)}</p>
     <h2>${escape(app.safariTitle)}</h2>
     <ol class="app-safari-steps">${app.safariSteps.map((step, idx) => `<li><span class="duo-step-n">0${idx + 1}</span><span>${escape(step)}</span></li>`).join('')}</ol>
+    <p style="margin-top:14px"><a class="text-button" href="${safariStoreURL}">${escape(app.download)} →</a></p>
   </div>
 </div></section>
 <div class="container">
-<section class="app-features"><p class="section-eyebrow">${escape(meta.featuresEyebrow)}</p><h2>${escape(app.featuresTitle)}</h2><div>${app.features.map(([heading, copy], idx) => `<article><span class="feature-idx">0${idx + 1}</span><h3>${escape(heading)}</h3><p>${escape(copy)}</p></article>`).join('')}</div></section>
+<section class="app-features"><p class="section-eyebrow">${escape(meta.featuresEyebrow)}</p><h2>${escape(app.featuresTitle)}</h2><div>${app.features.map(([heading, copy], idx) => `<article><span class="feature-idx">0${idx + 1}</span><h3>${escape(heading)}</h3><p>${escape(copy)}</p><p class="feature-cpp-link"><a href="${cppAppStoreUrl(FEATURE_INDEX_TO_CPP[idx], `web_app_feat${idx + 1}_${code}`)}">App Store →</a></p></article>`).join('')}</div></section>
 <section class="app-comparison"><p class="section-eyebrow">${escape(meta.compareEyebrow)}</p><h2>${escape(app.compareTitle)}</h2><p>${escape(app.compare)}</p><div class="result-actions"><a class="secondary-button" href="/${locale.path}">${escape(locale.title)}</a><a class="secondary-button" href="/${locale.path}qr-code-reader">${escape(locale.ui.readerTitle)}</a><a class="secondary-button" href="/${locale.path}bulk-qr-code-generator">${escape(locale.ui.batchTitle)}</a></div></section>
 <section class="qr-questions"><h2>${escape(app.faqHeading)}</h2>${app.questions.map(([question, answer]) => `<details><summary>${escape(question)}</summary><p>${escape(answer)}</p></details>`).join('')}</section>
 </div>

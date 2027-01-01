@@ -20,6 +20,7 @@ CSV로 최대 100개의 QR 라벨을 일괄 생성하세요. PNG/SVG ZIP 다운�
 
 US Letter 규격의 Avery 5160 라벨 용지에서 첫 빈칸을 지정할 수 있습니다. 인쇄 전에 최종 PDF의 각 라벨을 읽어 원래 CSV 행과 비교합니다.
 
+[App Store에서 다운로드](https://apps.apple.com/app/id6526476285?ppid=9a891052-90c5-4234-b1d6-a696709f57d5&ct=web_batch_ko&mt=8)
 [앱 알아보기](https://qrtools.luopeike.com/ko/qr-tools-app.md)
 
 ## 다른 QR 도구

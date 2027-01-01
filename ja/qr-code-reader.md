@@ -20,6 +20,7 @@ PNG、JPEG、GIF、WebP、BMP画像やカメラからQRを読み取り。画像�
 
 PDFのページや写真に複数のQRコードがあるときは、番号を選び、リンク先を確認してから開けます。
 
+[App Storeでダウンロード](https://apps.apple.com/app/id6526476285?ppid=d5a2b523-b940-4030-9f8a-a05e512748ef&ct=web_reader_ja&mt=8)
 [Appについて](https://qrtools.luopeike.com/ja/qr-tools-app.md)
 
 ## その他のQRツール
