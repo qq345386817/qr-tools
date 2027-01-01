@@ -6,7 +6,7 @@ import { cppAppStoreUrl, FEATURE_INDEX_TO_CPP } from '../src/cpp-links.mjs';
 
 export const appSlug = 'qr-tools-app';
 export const appStoreURL = 'https://apps.apple.com/app/id6526476285';
-export const androidApkURL = 'https://dl.qrtools.luopeike.com/QRTools-1.6.1.apk';
+export const androidApkURL = 'https://dl.qrtools.luopeike.com/QRTools-1.6.2.apk';
 const chromeStoreURL = 'https://chromewebstore.google.com/detail/qr-tools-customizable/pmilkclbidnbagfonjnbdnegneifogpl';
 
 export async function buildAppPages(root, locales, escape, versions) {
@@ -50,7 +50,7 @@ ${Object.entries(locales).map(([language, item]) => `<link rel="alternate" hrefl
     <p class="app-lead">${escape(app.description)}</p>
     <div class="hero-actions">
       <a class="primary-button hero-cta" href="${heroStoreURL}"><img src="/images/app-store-icon.svg" width="20" height="20" alt=""><span>${escape(app.download)}</span></a>
-      <span class="android-cta-wrap"><a class="store-pill store-pill--android" href="${androidApkURL}" download="QRTools-1.6.1.apk"><img src="/images/android-icon.svg" width="18" height="18" alt=""><span>${escape(android.download)}</span></a><span class="cta-qr-popover" aria-hidden="true">${versions.androidApkQrSvg || ''}<span class="cta-qr-caption">${escape(android.qrCaption)}</span></span></span>
+      <span class="android-cta-wrap"><a class="store-pill store-pill--android" href="${androidApkURL}" download="QRTools-1.6.2.apk"><img src="/images/android-icon.svg" width="18" height="18" alt=""><span>${escape(android.download)}</span></a><span class="cta-qr-popover" aria-hidden="true">${versions.androidApkQrSvg || ''}<span class="cta-qr-caption">${escape(android.qrCaption)}</span></span></span>
       <a class="store-pill" href="${chromeStoreURL}"><img src="/images/chrome-web-store-icon.svg" width="18" height="18" alt=""><span>${escape(eco.chromeCta)}</span></a>
     </div>
     <p class="app-free-meta">${escape(meta.freeBadge)} · iPhone · iPad · Mac · Android</p>

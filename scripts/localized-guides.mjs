@@ -309,7 +309,7 @@ export async function buildLocalizedGuides(root, escape, { tokenVersion, baseVer
           </div>
           <div class="actions inline">
             <a class="button primary compact" href="${cppUrl}"><img class="store-icon" src="../images/app-store-icon.svg" alt="">${escape(spec.appStoreCta)}</a>
-            <a class="button compact" href="${androidApkURL}" download="QRTools-1.6.1.apk"><img class="store-icon" src="../images/android-icon.svg" alt="">${escape(spec.androidCta)}</a>
+            <a class="button compact" href="${androidApkURL}" download="QRTools-1.6.2.apk"><img class="store-icon" src="../images/android-icon.svg" alt="">${escape(spec.androidCta)}</a>
             <a class="button compact" href="${chromeStoreURL}"><img class="store-icon" src="../images/chrome-web-store-icon.svg" alt="">${escape(spec.chromeCta)}</a>
           </div>
         </section>

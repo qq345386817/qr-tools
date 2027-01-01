@@ -5,7 +5,7 @@ Escáner QR, WiFi y etiquetas
 QR Tools 1.6.1 · ¿Hay varios códigos QR en una página de un PDF? Elige el que quieres leer. Antes de imprimir etiquetas, compara los códigos del PDF final con los datos de tu CSV.
 
 [Descargar en el App Store](https://apps.apple.com/app/id6526476285)
-[Descargar APK para Android](https://dl.qrtools.luopeike.com/QRTools-1.6.1.apk)
+[Descargar APK para Android](https://dl.qrtools.luopeike.com/QRTools-1.6.2.apk)
 
 ## Comparte páginas de Safari entre dispositivos
 

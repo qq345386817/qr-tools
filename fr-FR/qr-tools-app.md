@@ -5,7 +5,7 @@ Générateur, Wi-Fi et lots CSV
 QR Tools 1.6.1 · Plusieurs QR codes sur une page PDF ? Choisissez celui à lire. Avant d’imprimer vos étiquettes, comparez les codes du PDF final au contenu de votre CSV.
 
 [Télécharger sur l’App Store](https://apps.apple.com/app/id6526476285)
-[Télécharger l’APK Android](https://dl.qrtools.luopeike.com/QRTools-1.6.1.apk)
+[Télécharger l’APK Android](https://dl.qrtools.luopeike.com/QRTools-1.6.2.apk)
 
 ## Partager une page Safari entre appareils
 

@@ -53,5 +53,5 @@ Enable QR Tools in Safari extension settings, open it on the current page, then 
 ## Optional
 
 - [QR Tools on the App Store](https://apps.apple.com/app/id6526476285): The iPhone, iPad and Mac app with the Safari extension.
-- [QR Tools for Android (APK 1.6.1)](https://dl.qrtools.luopeike.com/QRTools-1.6.1.apk): The offline Android app (zero internet permission) with PDF multi-QR reader, Avery 5160 preflight and browser share target.
+- [QR Tools for Android (APK 1.6.2)](https://dl.qrtools.luopeike.com/QRTools-1.6.2.apk): The offline Android app (zero internet permission) with PDF multi-QR reader, Avery 5160 preflight and browser share target.
 - [QR Tools on the Chrome Web Store](https://chromewebstore.google.com/detail/qr-tools-customizable/pmilkclbidnbagfonjnbdnegneifogpl): The desktop Chrome extension.

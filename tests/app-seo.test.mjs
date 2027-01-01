@@ -37,8 +37,8 @@ test('native App pages, visible copy and agent documents agree in every language
     assert.equal(entity.aggregateRating, undefined);
     assert.equal(entity.operatingSystem, 'iOS, iPadOS, macOS, Android');
     assert.equal(entity.featureList.length, 6);
-    assert.ok(source.includes('https://dl.qrtools.luopeike.com/QRTools-1.6.1.apk'), `${code}: Android APK link on app page`);
-    assert.ok(markdown.includes('https://dl.qrtools.luopeike.com/QRTools-1.6.1.apk'), `${code}: Android APK link in app markdown`);
+    assert.ok(source.includes('https://dl.qrtools.luopeike.com/QRTools-1.6.2.apk'), `${code}: Android APK link on app page`);
+    assert.ok(markdown.includes('https://dl.qrtools.luopeike.com/QRTools-1.6.2.apk'), `${code}: Android APK link in app markdown`);
     for (const [cppKey, ppid] of Object.entries(CPP_IDS)) {
       assert.ok(source.includes(`ppid=${ppid}`), `${code}: app page links CPP ${cppKey}`);
     }

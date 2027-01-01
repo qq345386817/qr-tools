@@ -69,7 +69,7 @@ function renderHomeShowcase(code, locale, showcase, prefix, pageStoreURL) {
           <div class="hero-actions">
             <a class="primary-button hero-cta" href="#studio" data-focus-studio>${icon('qr-code')}<span>${escape(hero.primaryCta)}</span>${icon('arrow-right')}</a>
             <a class="store-pill" href="${pageStoreURL}"><img src="${prefix}images/app-store-icon.svg" alt="" width="20" height="20"><span>${escape(hero.secondaryCta)}</span></a>
-            <span class="android-cta-wrap"><a class="store-pill store-pill--android" href="${androidApkURL}" download="QRTools-1.6.1.apk"><img src="${prefix}images/android-icon.svg" alt="" width="18" height="18"><span>${escape(androidLocales[code].cta)}</span></a><span class="cta-qr-popover" aria-hidden="true">${androidApkQrSvg}<span class="cta-qr-caption">${escape(androidLocales[code].qrCaption)}</span></span></span>
+            <span class="android-cta-wrap"><a class="store-pill store-pill--android" href="${androidApkURL}" download="QRTools-1.6.2.apk"><img src="${prefix}images/android-icon.svg" alt="" width="18" height="18"><span>${escape(androidLocales[code].cta)}</span></a><span class="cta-qr-popover" aria-hidden="true">${androidApkQrSvg}<span class="cta-qr-caption">${escape(androidLocales[code].qrCaption)}</span></span></span>
             <a class="ghost-link" href="${chromeStoreURL}"><img src="${prefix}images/chrome-web-store-icon.svg" alt="" width="18" height="18"><span>${escape(hero.chromeCta)}</span>${icon('arrow-up-right')}</a>
           </div>
           <ul class="trust-strip" aria-label="Highlights">
@@ -412,7 +412,7 @@ ${Object.entries(locales).map(([language, entry]) => `  <link rel="alternate" hr
               <div class="ecosystem-chips"><span>${icon('check')}${escape(showcase.ecosystem.safariBadge)}</span><span>${icon('check')}${escape(androidLocales[code].badge)}</span><span>${icon('check')}${escape(showcase.ecosystem.chromeBadge)}</span></div>
               <div class="app-band-actions">
                 <a class="ecosystem-btn-primary" href="${pageStoreURL}"><img src="${prefix}images/app-store-icon.svg" width="19" height="19" alt=""><span>${escape(app.download)}</span></a>
-                <a class="ecosystem-btn-secondary" href="${androidApkURL}" download="QRTools-1.6.1.apk"><img src="${prefix}images/android-icon.svg" width="18" height="18" alt=""><span>${escape(androidLocales[code].download)}</span></a>
+                <a class="ecosystem-btn-secondary" href="${androidApkURL}" download="QRTools-1.6.2.apk"><img src="${prefix}images/android-icon.svg" width="18" height="18" alt=""><span>${escape(androidLocales[code].download)}</span></a>
                 <a class="ecosystem-btn-secondary" href="${chromeStoreURL}"><img src="${prefix}images/chrome-web-store-icon.svg" width="18" height="18" alt=""><span>${escape(showcase.ecosystem.chromeCta)}</span></a>
                 <a class="ecosystem-link" href="/${locale.path}${appSlug}"><span>${escape(app.learnMore)}</span>${icon('arrow-up-right')}</a>
               </div>
@@ -421,7 +421,7 @@ ${Object.entries(locales).map(([language, entry]) => `  <link rel="alternate" hr
               <div class="bezel-frame"><img src="${prefix}images/app/${code}.png" width="330" height="717" alt="${escape(app.imageAlt)}" loading="lazy"></div>
             </div>
           </section>`
-        : `<section class="app-band" data-reveal><img src="${prefix}favicon/apple-touch-icon.png" width="56" height="56" alt=""><div><h2>${escape(app.name)}</h2><p>${escape(nativePromo(app, page))}</p><a href="/${locale.path}${appSlug}">${escape(app.learnMore)}${icon('arrow-up-right')}</a></div><div class="app-band-sub-actions"><a class="secondary-button" href="${pageStoreURL}"><img src="${prefix}images/app-store-icon.svg" width="20" height="20" alt="">App Store${icon('arrow-up-right')}</a><a class="secondary-button" href="${androidApkURL}" download="QRTools-1.6.1.apk"><img src="${prefix}images/android-icon.svg" width="18" height="18" alt="">${escape(androidLocales[code].cta)}</a></div></section>`}
+        : `<section class="app-band" data-reveal><img src="${prefix}favicon/apple-touch-icon.png" width="56" height="56" alt=""><div><h2>${escape(app.name)}</h2><p>${escape(nativePromo(app, page))}</p><a href="/${locale.path}${appSlug}">${escape(app.learnMore)}${icon('arrow-up-right')}</a></div><div class="app-band-sub-actions"><a class="secondary-button" href="${pageStoreURL}"><img src="${prefix}images/app-store-icon.svg" width="20" height="20" alt="">App Store${icon('arrow-up-right')}</a><a class="secondary-button" href="${androidApkURL}" download="QRTools-1.6.2.apk"><img src="${prefix}images/android-icon.svg" width="18" height="18" alt="">${escape(androidLocales[code].cta)}</a></div></section>`}
       <section class="qr-questions" aria-labelledby="questions-heading"><h2 id="questions-heading">${escape(seo[code].faqHeading)}</h2>${content.questions.map(([question, answer]) => `<details><summary>${escape(question)}</summary><p>${escape(answer)}</p></details>`).join('')}</section>
       <section class="tool-links"><h2>${escape(ui.guides)}</h2><div>${links}<a href="${chromeStoreURL}"><span>${escape(ui.chrome)}</span>${icon('arrow-up-right')}</a>${staticGuideLinks.map(([slug, text]) => `<a href="${slug}"><span>${escape(text)}</span>${icon('arrow-up-right')}</a>`).join('')}</div></section>
       <noscript><p>${escape(ui.notSupported)}</p><a href="${pageStoreURL}">App Store</a></noscript>
@@ -495,7 +495,7 @@ ${Object.entries(locales).map(([code, locale]) => `- [${appLocales[code].name}](
 ## Optional
 
 - [QR Tools on the App Store](${appStoreURL}): The iPhone, iPad and Mac app with the Safari extension.
-- [QR Tools for Android (APK 1.6.1)](${androidApkURL}): The offline Android app (zero internet permission) with PDF multi-QR reader, Avery 5160 preflight and browser share target.
+- [QR Tools for Android (APK 1.6.2)](${androidApkURL}): The offline Android app (zero internet permission) with PDF multi-QR reader, Avery 5160 preflight and browser share target.
 - [QR Tools on the Chrome Web Store](${chromeStoreURL}): The desktop Chrome extension.
 `;
 await writeFile(resolve(root, 'llms.txt'), llms);
