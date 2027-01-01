@@ -3,6 +3,16 @@ import { createIcons, AlertTriangle, ArrowDown, ArrowRight, ArrowUpRight, BrushC
 import { cleanLink, contrastRatio, makePayload } from './content.mjs';
 import { inspectContent } from './inspection.mjs';
 import { initShowcase } from './showcase.mjs';
+import {
+  animateHeightTransition,
+  createSlidingPill,
+  enhanceDetailsAccordions,
+  initLiquidGlass,
+  initSplitTextHero,
+  pulseQrStage,
+  setButtonMotionState,
+  triggerCopyFeedback,
+} from './motion-primitives.mjs';
 
 const data = JSON.parse(document.getElementById('page-data').textContent);
 const { ui, messages } = data;
@@ -51,14 +61,20 @@ function clearPreview() {
   $('empty-preview').hidden = false;
   for (const button of exportButtons) button.disabled = true;
 }
+let syncTypePill = () => {};
+let syncModePill = () => {};
 function changeType(next) {
   type = next;
-  for (const button of document.querySelectorAll('[data-type]')) {
-    const selected = button.dataset.type === type;
-    button.setAttribute('aria-selected', selected);
-    button.tabIndex = selected ? 0 : -1;
-    $(`form-${button.dataset.type}`).hidden = !selected;
-  }
+  const editor = document.querySelector('#create-panel .editor');
+  animateHeightTransition(editor, () => {
+    for (const button of document.querySelectorAll('[data-type]')) {
+      const selected = button.dataset.type === type;
+      button.setAttribute('aria-selected', selected);
+      button.tabIndex = selected ? 0 : -1;
+      $(`form-${button.dataset.type}`).hidden = !selected;
+    }
+  });
+  syncTypePill();
   clearTimeout(renderTimer);
   return render();
 }
@@ -100,6 +116,7 @@ async function render() {
     context.drawImage(canvas, Math.floor((size - canvas.width) / 2), Math.floor((size - canvas.height) / 2));
     preview.hidden = false;
     $('empty-preview').hidden = true;
+    pulseQrStage(preview.closest('.qr-stage'));
     currentPayload = payload;
     for (const button of exportButtons) button.disabled = false;
     if (!navigator.clipboard?.write || !window.ClipboardItem) {
@@ -172,12 +189,18 @@ $('reset').addEventListener('click', () => {
   render();
 });
 $('clean-link').addEventListener('click', async () => {
+  const btn = $('clean-link');
+  setButtonMotionState(btn, 'pending', 0);
   try {
     const cleaned = cleanLink($('field-url').value);
     $('field-url').value = cleaned.value;
     await render();
     status(cleaned.removed ? messages.cleaned : messages.noTracking);
-  } catch { status(messages.invalidLink, true); }
+    setButtonMotionState(btn, 'done');
+  } catch {
+    delete btn.dataset.motionState;
+    status(messages.invalidLink, true);
+  }
 });
 
 function download(blob, filename) {
@@ -195,19 +218,26 @@ function pngBlob() {
   });
 }
 $('download-png').addEventListener('click', async () => {
-  try { download(await pngBlob(), `qr-tools-${type}.png`); } catch { status(messages.exportFailed, true); }
+  const btn = $('download-png');
+  setButtonMotionState(btn, 'pending', 0);
+  try { download(await pngBlob(), `qr-tools-${type}.png`); setButtonMotionState(btn, 'done'); }
+  catch { delete btn.dataset.motionState; status(messages.exportFailed, true); }
 });
 $('download-svg').addEventListener('click', async () => {
+  const btn = $('download-svg');
+  setButtonMotionState(btn, 'pending', 0);
   try {
     if (!currentPayload) return;
     const svg = await QRCode.toString(currentPayload, { ...settings(), type: 'svg' });
     download(new Blob([svg], { type: 'image/svg+xml' }), `qr-tools-${type}.svg`);
-  } catch { status(messages.exportFailed, true); }
+    setButtonMotionState(btn, 'done');
+  } catch { delete btn.dataset.motionState; status(messages.exportFailed, true); }
 });
 $('copy-image').addEventListener('click', async () => {
   try {
     // A promised blob preserves Safari's user activation for clipboard writes.
     await navigator.clipboard.write([new ClipboardItem({ 'image/png': pngBlob() })]);
+    triggerCopyFeedback($('copy-image'));
     status(messages.copied);
   } catch { status(messages.copyFailed, true); }
 });
@@ -237,6 +267,7 @@ function changeMode(next) {
     $(`mode-${item}`).tabIndex = mode === item ? 0 : -1;
     $(`${item}-panel`).hidden = mode !== item;
   }
+  syncModePill();
   if (['batch', 'sign', 'calendar'].includes(next) && !workflowsReady) {
     workflowsReady = import('./workflows.mjs').then(({ initWorkflows }) => initWorkflows(data)).catch(() => {
       workflowsReady = null;
@@ -325,7 +356,7 @@ $('read-panel').addEventListener('paste', (event) => {
   if (image) { event.preventDefault(); processFile(image.getAsFile()); }
 });
 $('copy-content').addEventListener('click', async () => {
-  try { await navigator.clipboard.writeText($('decoded-content').value); readStatus(messages.copied); }
+  try { await navigator.clipboard.writeText($('decoded-content').value); triggerCopyFeedback($('copy-content')); readStatus(messages.copied); }
   catch { $('decoded-content').select(); readStatus(messages.copyFailed, true); }
 });
 $('use-content').addEventListener('click', async () => {
@@ -373,3 +404,8 @@ if (!navigator.mediaDevices?.getUserMedia) {
 render();
 changeMode(data.defaultMode);
 initShowcase(data.showcase);
+initLiquidGlass();
+initSplitTextHero(data.code);
+enhanceDetailsAccordions();
+syncTypePill = createSlidingPill(document.querySelector('.content-tabs'), '[role="tab"]');
+syncModePill = createSlidingPill(document.querySelector('.mode-switch'), '[role="tab"]');

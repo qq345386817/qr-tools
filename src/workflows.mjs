@@ -4,6 +4,11 @@ import { parseBatch, batchFilename, exampleCsv, csvByteLimit } from './batch.mjs
 import { makePayload } from './content.mjs';
 import { makeCalendar } from './calendar.mjs';
 import { canvasBlob, download, printImages } from './exports.mjs';
+import {
+  makeSortableBatchTable,
+  mountNumberFlow,
+  setButtonMotionState,
+} from './motion-primitives.mjs';
 
 export function initWorkflows(data) {
   const { ui, messages, extra: x } = data;
@@ -15,6 +20,16 @@ export function initWorkflows(data) {
   const options = { width: 512, margin: 4, errorCorrectionLevel: 'M' };
   const batchActions = ['batch-png', 'batch-svg', 'batch-print'];
   let batchRevision = 0, csvRevision = 0, batch = [], batchBusy = false;
+  const progressWrap = $('batch-progress-wrap');
+  const progressFill = $('batch-progress-fill');
+  const updateProgressPct = mountNumberFlow($('batch-progress-pct'), { suffix: '%', initial: 0 });
+  const setProgress = (percent, visible = true) => {
+    if (!progressWrap) return;
+    progressWrap.hidden = !visible;
+    progressWrap.dataset.complete = String(percent >= 100);
+    if (progressFill) progressFill.style.width = `${Math.max(0, Math.min(100, percent))}%`;
+    updateProgressPct(Math.round(percent));
+  };
   $('batch-csv').value = exampleCsv;
   controls(batchActions, true);
   $('cancel-batch').hidden = true;
@@ -24,6 +39,7 @@ export function initWorkflows(data) {
     batch = [];
     controls(batchActions, true);
     $('batch-results').replaceChildren();
+    setProgress(0, false);
     setStatus('batch-status', '');
   }
   $('batch-csv').addEventListener('input', invalidateBatch);
@@ -48,19 +64,33 @@ export function initWorkflows(data) {
     const revision = batchRevision;
     batchBusy = true;
     $('generate-batch').disabled = true;
+    setButtonMotionState($('generate-batch'), 'pending', 0);
+    setProgress(0, true);
     $('cancel-batch').hidden = false;
     try {
       const rows = parseBatch($('batch-csv').value);
       const output = [];
       const table = document.createElement('table');
+      table.className = 'sortable-batch-table';
       const caption = document.createElement('caption');
       caption.className = 'sr-only'; caption.textContent = x.batch; table.append(caption);
       const head = table.createTHead().insertRow();
-      for (const label of [x.row, x.name, x.content, x.output]) { const th = document.createElement('th'); th.scope = 'col'; th.textContent = label; head.append(th); }
+      for (const label of ['', x.row, x.name, x.content, x.output]) { const th = document.createElement('th'); th.scope = 'col'; th.textContent = label; head.append(th); }
       const body = table.createTBody();
       for (const [index, row] of rows.entries()) {
         if (revision !== batchRevision) return;
         const tr = body.insertRow();
+        const dragCell = tr.insertCell();
+        dragCell.className = 'drag-col';
+        if (!row.error) {
+          tr.dataset.batchId = String(output.length);
+          const handle = document.createElement('button');
+          handle.type = 'button';
+          handle.className = 'drag-handle';
+          handle.setAttribute('aria-label', `${row.name} (Alt + ↑/↓)`);
+          handle.textContent = '⋮⋮';
+          dragCell.append(handle);
+        }
         for (const value of [row.row, row.name, row.content]) { const cell = tr.insertCell(); cell.textContent = String(value); }
         const cell = tr.insertCell();
         if (row.error) { cell.textContent = x[row.error]; tr.className = 'invalid-row'; }
@@ -69,19 +99,26 @@ export function initWorkflows(data) {
           if (revision !== batchRevision) return;
           const svg = await QRCode.toString(row.content, { ...options, type: 'svg' });
           if (revision !== batchRevision) return;
-          output.push({ ...row, index, png, svg });
+          output.push({ ...row, index: output.length, png, svg });
           const image = document.createElement('img'); image.src = png; image.alt = row.name; image.width = 64; image.height = 64; cell.append(image);
         }
+        setProgress(((index + 1) / rows.length) * 100, true);
         setStatus('batch-status', `${x.busy} ${index + 1} / ${rows.length}`);
         if (index % 4 === 0) await pause();
       }
       if (revision !== batchRevision) return;
       batch = output;
+      makeSortableBatchTable(body, (fromIndex, toIndex) => {
+        const [moved] = batch.splice(fromIndex, 1);
+        batch.splice(toIndex, 0, moved);
+        batch.forEach((item, idx) => { item.index = idx; });
+      });
       $('batch-results').replaceChildren(table);
       controls(batchActions, !batch.length);
+      setButtonMotionState($('generate-batch'), 'done');
       setStatus('batch-status', `${x.valid}: ${batch.length} · ${x.invalid}: ${rows.length - batch.length} · ${x.total}: ${rows.length}`, batch.length !== rows.length);
       if (batch.some((row) => !row.printable)) { $('batch-print').disabled = true; setStatus('batch-status', $('batch-status').textContent + ` · ${x.printDensity}`, true); }
-    } catch (error) { if (revision === batchRevision) setStatus('batch-status', errorText(error), true); }
+    } catch (error) { if (revision === batchRevision) { delete $('generate-batch').dataset.motionState; setProgress(0, false); setStatus('batch-status', errorText(error), true); } }
     finally { batchBusy = false; $('generate-batch').disabled = false; $('cancel-batch').hidden = true; }
   });
   function exportBatch(extension) {

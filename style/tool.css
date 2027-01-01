@@ -3,6 +3,10 @@
 
 :root {
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-snap: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-sheet: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-settle: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-spring-rebound: cubic-bezier(0.34, 1.45, 0.64, 1);
   --hairline: color-mix(in oklab, var(--ink) 9%, transparent);
   --hairline-strong: color-mix(in oklab, var(--ink) 16%, transparent);
   --glass: color-mix(in oklab, var(--paper) 82%, transparent);
@@ -1940,6 +1944,286 @@ video { width: 100%; max-height: 360px; object-fit: cover; margin-top: 16px; bor
   .mode-switch button { flex-direction: row; justify-content: flex-start; padding-inline: 10px; gap: 6px; min-height: 48px; overflow-wrap: normal; }
   .settings-grid { grid-template-columns: 1fr 1fr; }
   .settings-grid .field:last-child { grid-column: 1 / -1; }
+}
+
+/* ── 8-Library Tuned UI Motion Primitives ── */
+.liquid-glass-defs { position: absolute; width: 0; height: 0; pointer-events: none; }
+
+/* #1 Liquid Glass — optical rim highlight, cursor-elastic specular lens & subtle prism edge */
+.liquid-glass {
+  --lg-x: 50%;
+  --lg-y: 18%;
+}
+.site-header.liquid-glass.is-scrolled {
+  background: color-mix(in oklab, var(--paper) 76%, transparent);
+  backdrop-filter: blur(22px) saturate(185%);
+  -webkit-backdrop-filter: blur(22px) saturate(185%);
+  box-shadow: inset 0 -1px 0 color-mix(in oklab, #ffffff 32%, var(--hairline)), 0 10px 30px -18px rgba(7, 24, 19, 0.28);
+}
+.ext-popover.liquid-glass,
+.phone-companion.liquid-glass {
+  background:
+    radial-gradient(240px circle at var(--lg-x) var(--lg-y), color-mix(in oklab, #ffffff 28%, transparent), transparent 64%),
+    color-mix(in oklab, var(--surface) 84%, transparent);
+  backdrop-filter: blur(20px) saturate(175%);
+  -webkit-backdrop-filter: blur(20px) saturate(175%);
+  box-shadow:
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.52),
+    inset 0 -1px 1px rgba(0, 118, 101, 0.14),
+    var(--shadow-pop);
+}
+.ext-popover.liquid-glass::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: conic-gradient(from var(--beam-angle, 0deg), transparent 0deg, color-mix(in oklab, var(--accent) 55%, transparent) 60deg, transparent 130deg);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  opacity: 0.55;
+  animation: magic-border-beam 8s linear infinite;
+}
+@property --beam-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+@keyframes magic-border-beam {
+  to { --beam-angle: 360deg; }
+}
+
+/* #2 Motion — shared-layout spring sliding pill indicator */
+.has-motion-pill { position: relative; }
+.has-motion-pill > :not(.motion-pill) { position: relative; z-index: 1; }
+.motion-pill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  border-radius: 10px;
+  background: color-mix(in oklab, var(--accent) 13%, var(--surface));
+  border: 1px solid color-mix(in oklab, var(--accent) 34%, transparent);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 4px 14px -8px color-mix(in oklab, var(--accent) 45%, transparent);
+  pointer-events: none;
+  will-change: transform, width, height;
+}
+.demo-scenarios.has-motion-pill .motion-pill,
+.story-tabs.has-motion-pill .motion-pill { border-radius: 999px; }
+
+/* #3 NumberFlow — steady tabular digits & aligned suffixes */
+.qr-number-flow {
+  display: inline-flex;
+  align-items: baseline;
+  font-variant-numeric: tabular-nums;
+}
+
+/* #4 dnd kit — sortable batch rows with proactive neighbor shift */
+.sortable-batch-table th:first-child,
+.sortable-batch-table td.drag-col {
+  width: 40px;
+  padding-inline: 6px;
+  text-align: center;
+}
+.sortable-batch-table th:nth-child(2) { width: 72px; }
+.sortable-batch-table tbody tr {
+  position: relative;
+  transition: transform 0.24s var(--ease-snap), box-shadow 0.2s ease, background-color 0.2s ease;
+}
+.sortable-batch-table tbody tr.is-dragging {
+  z-index: 12;
+  background: var(--surface);
+  box-shadow: 0 14px 32px -12px rgba(7, 24, 19, 0.28), 0 0 0 1.5px var(--accent);
+  transition: box-shadow 0.18s ease;
+}
+.drag-handle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  color: var(--muted);
+  font-size: 14px;
+  letter-spacing: -1px;
+  cursor: grab;
+  touch-action: none;
+  transition: background-color 0.16s ease, color 0.16s ease;
+}
+.drag-handle:hover { background: var(--soft); color: var(--ink); }
+.drag-handle:active { cursor: grabbing; color: var(--accent); }
+
+/* #5 Animate UI — spring-rebound toggle switches & pending/done button morph */
+.checkbox-row input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  position: relative;
+  width: 38px;
+  height: 22px;
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--ink) 18%, transparent);
+  border: 1px solid var(--hairline-strong);
+  flex: 0 0 auto;
+  transition: background-color 0.24s var(--ease-settle), border-color 0.24s var(--ease-settle);
+}
+.checkbox-row input[type="checkbox"]::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: #ffffff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.24);
+  transition: transform 0.34s var(--ease-spring-rebound), width 0.18s var(--ease-settle);
+}
+.checkbox-row input[type="checkbox"]:active::after { width: 20px; }
+.checkbox-row input[type="checkbox"]:checked {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.checkbox-row input[type="checkbox"]:checked::after {
+  transform: translateX(16px);
+}
+.checkbox-row input[type="checkbox"]:checked:active::after {
+  transform: translateX(12px);
+}
+button[data-motion-state="pending"] .lucide {
+  animation: qr-spin 0.72s linear infinite;
+}
+button[data-motion-state="done"] {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--accent) 20%, transparent);
+}
+@keyframes qr-spin { to { transform: rotate(360deg); } }
+
+/* #6 React Bits — split-text reveal & low-speed ambient mesh drift */
+.split-unit {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+.duo-glow--hero {
+  animation: ambient-aurora-drift 28s ease-in-out infinite alternate;
+}
+.duo-glow--try {
+  animation: ambient-aurora-drift 34s ease-in-out infinite alternate-reverse;
+}
+@keyframes ambient-aurora-drift {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(18px, -12px, 0) scale(1.04); }
+  100% { transform: translate3d(-14px, 14px, 0) scale(0.98); }
+}
+
+/* #7 Magic UI — copy button checkmark ring, shimmer progress bar & fresh QR beam */
+button[data-copied="true"] {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: color-mix(in oklab, var(--accent) 12%, var(--surface));
+  box-shadow: 0 0 0 4px color-mix(in oklab, var(--accent) 18%, transparent);
+}
+.magic-progress {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 14px 0 4px;
+  max-width: 900px;
+}
+.magic-progress-track {
+  position: relative;
+  flex: 1;
+  height: 8px;
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--ink) 10%, transparent);
+  overflow: hidden;
+}
+.magic-progress-fill {
+  position: relative;
+  height: 100%;
+  width: 0%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--accent), color-mix(in oklab, var(--accent) 72%, #34d399));
+  transition: width 0.24s var(--ease-snap);
+}
+.magic-progress:not([data-complete="true"]) .magic-progress-fill::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+  animation: magic-shimmer 1.15s ease-in-out infinite;
+}
+@keyframes magic-shimmer {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(100%); }
+}
+.magic-progress-pct {
+  min-width: 48px;
+  text-align: right;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+.qr-stage.is-fresh {
+  animation: qr-stage-pulse 0.55s var(--ease-snap);
+}
+@keyframes qr-stage-pulse {
+  0% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--accent) 32%, transparent); }
+  100% { box-shadow: 0 0 0 12px transparent; }
+}
+
+/* Android APK Download CTA & Scannable Hover QR Popover */
+.android-cta-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+.store-pill--android img {
+  filter: none;
+}
+.cta-qr-popover {
+  position: absolute;
+  left: 50%;
+  top: calc(100% + 10px);
+  transform: translate3d(-50%, 6px, 0) scale(0.96);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 30;
+  width: 148px;
+  padding: 10px;
+  border-radius: 14px;
+  background: #ffffff;
+  color: #141b26;
+  border: 1px solid var(--hairline-strong);
+  box-shadow: var(--shadow-pop);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  transition: opacity 0.22s var(--ease-snap), transform 0.28s var(--ease-snap);
+}
+.cta-qr-popover svg {
+  width: 118px;
+  height: 118px;
+  display: block;
+}
+.cta-qr-caption {
+  font-size: 11px;
+  font-weight: 650;
+  line-height: 1.3;
+  text-align: center;
+  color: #141b26;
+}
+.android-cta-wrap:hover .cta-qr-popover,
+.android-cta-wrap:focus-within .cta-qr-popover {
+  opacity: 1;
+  transform: translate3d(-50%, 0, 0) scale(1);
+}
+@media (hover: none) {
+  .cta-qr-popover { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {

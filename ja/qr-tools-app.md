@@ -5,6 +5,7 @@ Wi-Fi共有・CSV一括ラベル印刷・カレンダー
 QR Tools 1.6.1 · PDFの案内状にQRコードがいくつも並んでいても、スクリーンショットは不要。ページを開いて読みたいコードを選べます。ラベルを印刷する前に、完成したPDFをCSVと照合することもできます。
 
 [App Storeでダウンロード](https://apps.apple.com/app/id6526476285)
+[Android版 APK をダウンロード](https://dl.qrtools.luopeike.com/QRTools-1.6.1.apk)
 
 ## Safariのページを別の端末へ
 

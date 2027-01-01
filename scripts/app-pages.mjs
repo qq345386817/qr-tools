@@ -1,16 +1,18 @@
 import { writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
-import { appLocales } from '../src/app-locales.mjs';
+import { appLocales, androidLocales } from '../src/app-locales.mjs';
 import { showcaseLocales } from '../src/showcase-locales.mjs';
 
 export const appSlug = 'qr-tools-app';
 export const appStoreURL = 'https://apps.apple.com/app/id6526476285';
+export const androidApkURL = 'https://dl.qrtools.luopeike.com/QRTools-1.6.1.apk';
 const chromeStoreURL = 'https://chromewebstore.google.com/detail/qr-tools-customizable/pmilkclbidnbagfonjnbdnegneifogpl';
 
 export async function buildAppPages(root, locales, escape, versions) {
   const origin = 'https://qrtools.luopeike.com';
   for (const [code, locale] of Object.entries(locales)) {
     const app = appLocales[code];
+    const android = androidLocales[code];
     const meta = showcaseLocales[code].appPage;
     const eco = showcaseLocales[code].ecosystem;
     const canonical = `${origin}/${locale.path}${appSlug}`;
@@ -19,7 +21,7 @@ export async function buildAppPages(root, locales, escape, versions) {
     const graph = { '@context': 'https://schema.org', '@graph': [
       { '@type': 'WebSite', '@id': `${origin}/#website`, name: 'QR Tools', url: `${origin}/` },
       { '@type': 'WebPage', '@id': `${canonical}#page`, url: canonical, name: app.name, description: app.description, inLanguage: code, isPartOf: { '@id': `${origin}/#website` }, mainEntity: { '@id': `${canonical}#app` } },
-      { '@type': 'SoftwareApplication', '@id': `${canonical}#app`, name: app.name, description: app.description, url: canonical, downloadUrl: appStoreURL, installUrl: appStoreURL, operatingSystem: 'iOS, iPadOS, macOS', applicationCategory: 'UtilitiesApplication', inLanguage: code, image: `${origin}${screenshot}`, featureList: app.features.map(([heading, copy]) => `${heading}: ${copy}`) }
+      { '@type': 'SoftwareApplication', '@id': `${canonical}#app`, name: app.name, description: app.description, url: canonical, downloadUrl: appStoreURL, installUrl: appStoreURL, operatingSystem: 'iOS, iPadOS, macOS, Android', applicationCategory: 'UtilitiesApplication', inLanguage: code, image: `${origin}${screenshot}`, featureList: app.features.map(([heading, copy]) => `${heading}: ${copy}`) }
     ] };
     const languages = Object.entries(locales).map(([language, item]) => `<a href="/${item.path}${appSlug}" hreflang="${language}" ${language === code ? 'aria-current="page"' : ''}>${escape(item.name)}</a>`).join('');
     const html = `<!DOCTYPE html>
@@ -45,9 +47,10 @@ ${Object.entries(locales).map(([language, item]) => `<link rel="alternate" hrefl
     <p class="app-lead">${escape(app.description)}</p>
     <div class="hero-actions">
       <a class="primary-button hero-cta" href="${appStoreURL}"><img src="/images/app-store-icon.svg" width="20" height="20" alt=""><span>${escape(app.download)}</span></a>
+      <span class="android-cta-wrap"><a class="store-pill store-pill--android" href="${androidApkURL}" download="QRTools-1.6.1.apk"><img src="/images/android-icon.svg" width="18" height="18" alt=""><span>${escape(android.download)}</span></a><span class="cta-qr-popover" aria-hidden="true">${versions.androidApkQrSvg || ''}<span class="cta-qr-caption">${escape(android.qrCaption)}</span></span></span>
       <a class="store-pill" href="${chromeStoreURL}"><img src="/images/chrome-web-store-icon.svg" width="18" height="18" alt=""><span>${escape(eco.chromeCta)}</span></a>
     </div>
-    <p class="app-free-meta">${escape(meta.freeBadge)} · iPhone · iPad · Mac</p>
+    <p class="app-free-meta">${escape(meta.freeBadge)} · iPhone · iPad · Mac · Android</p>
   </div>
   <div class="app-device-stage">
     <div class="app-device-glow" aria-hidden="true"></div>
@@ -67,7 +70,7 @@ ${Object.entries(locales).map(([language, item]) => `<link rel="alternate" hrefl
 </main><footer class="container site-footer"><div class="footer-links"><a href="/${locale.path}help">${escape(locale.ui.help)}</a><a href="/${locale.path}support">${escape(locale.ui.support)}</a><a href="/${locale.path}privacy-policy">${escape(locale.ui.privacy)}</a><a href="${appStoreURL}">App Store</a></div><nav class="locale-links" aria-label="${escape(locale.ui.language)}">${languages}</nav></footer>
 </body></html>\n`;
     await writeFile(resolve(root, `${locale.path}${appSlug}.html`), html);
-    const markdown = `# ${app.name}\n\n${app.subtitle}\n\n${app.description}\n\n[${app.download}](${appStoreURL})\n\n## ${app.safariTitle}\n\n${app.safariSteps.map((step, index) => `${index + 1}. ${step}`).join('\n')}\n\n## ${app.featuresTitle}\n\n${app.features.map(([heading, copy]) => `### ${heading}\n\n${copy}`).join('\n\n')}\n\n## ${app.compareTitle}\n\n${app.compare}\n\n${app.questions.map(([question, answer]) => `## ${question}\n\n${answer}`).join('\n\n')}\n\nCanonical page: ${canonical}\nLanguage: ${code}\n`;
+    const markdown = `# ${app.name}\n\n${app.subtitle}\n\n${app.description}\n\n[${app.download}](${appStoreURL})\n[${android.download}](${androidApkURL})\n\n## ${app.safariTitle}\n\n${app.safariSteps.map((step, index) => `${index + 1}. ${step}`).join('\n')}\n\n## ${app.featuresTitle}\n\n${app.features.map(([heading, copy]) => `### ${heading}\n\n${copy}`).join('\n\n')}\n\n## ${app.compareTitle}\n\n${app.compare}\n\n${app.questions.map(([question, answer]) => `## ${question}\n\n${answer}`).join('\n\n')}\n\nCanonical page: ${canonical}\nLanguage: ${code}\n`;
     await writeFile(resolve(root, `${locale.path}${appSlug}.md`), markdown);
   }
 }

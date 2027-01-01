@@ -5,6 +5,7 @@ Wi-Fi分享、CSV批量标签打印、名片与日历
 QR Tools 1.6.1 · 活动手册里有好几个二维码？直接打开 PDF，翻到那一页，点选要读的码。批量印标签前，还可以逐格核对成品 PDF 和 CSV 里的内容。
 
 [在 App Store 下载](https://apps.apple.com/app/id6526476285)
+[下载 Android 安装包 (APK)](https://dl.qrtools.luopeike.com/QRTools-1.6.1.apk)
 
 ## 用二维码跨设备分享 Safari 网页
 

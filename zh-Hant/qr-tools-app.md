@@ -5,6 +5,7 @@
 QR Tools 1.6.1 · 活動手冊裡有好幾個 QR Code？直接開啟 PDF，翻到該頁就能點選要讀的碼。大量列印標籤前，也能逐格核對輸出的 PDF 與 CSV 內容。
 
 [在 App Store 下載](https://apps.apple.com/app/id6526476285)
+[下載 Android 安裝包 (APK)](https://dl.qrtools.luopeike.com/QRTools-1.6.1.apk)
 
 ## 透過 QR Code 跨裝置分享 Safari 網頁
 

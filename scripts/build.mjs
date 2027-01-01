@@ -1,4 +1,5 @@
 import { build } from 'esbuild';
+import QRCode from 'qrcode';
 import { readFile, writeFile, mkdir, readdir, rm } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { createHash } from 'node:crypto';
@@ -8,14 +9,15 @@ import { updateLegacySeo } from './legacy-seo.mjs';
 import { workflowPanels } from '../src/workflow-markup.mjs';
 import { interfaceLocales } from '../src/interface-locales.mjs';
 import { buildDesignTokens } from './design-tokens.mjs';
-import { appLocales } from '../src/app-locales.mjs';
+import { appLocales, androidLocales } from '../src/app-locales.mjs';
 import { showcaseLocales } from '../src/showcase-locales.mjs';
-import { buildAppPages, appSlug } from './app-pages.mjs';
+import { buildAppPages, appSlug, androidApkURL } from './app-pages.mjs';
 
 const root = resolve(import.meta.dirname, '..');
 const origin = 'https://qrtools.luopeike.com';
 const appStoreURL = 'https://apps.apple.com/app/id6526476285';
 const chromeStoreURL = 'https://chromewebstore.google.com/detail/qr-tools-customizable/pmilkclbidnbagfonjnbdnegneifogpl';
+const androidApkQrSvg = await QRCode.toString(androidApkURL, { type: 'svg', margin: 1, color: { dark: '#141b26', light: '#ffffff' } });
 const escape = (value) => String(value).replace(/[&<>"']/g, (character) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[character]));
 const icon = (name) => `<i data-lucide="${name}" aria-hidden="true"></i>`;
 const command = (id, name, text, className = '') => `<button id="${id}" class="${className}" type="button" title="${escape(text)}" aria-label="${escape(text)}">${icon(name)}${className.includes('icon-button') ? '' : `<span>${escape(text)}</span>`}</button>`;
@@ -57,6 +59,7 @@ function renderHomeShowcase(code, locale, showcase, prefix) {
           <div class="hero-actions">
             <a class="primary-button hero-cta" href="#studio" data-focus-studio>${icon('qr-code')}<span>${escape(hero.primaryCta)}</span>${icon('arrow-right')}</a>
             <a class="store-pill" href="${appStoreURL}"><img src="${prefix}images/app-store-icon.svg" alt="" width="20" height="20"><span>${escape(hero.secondaryCta)}</span></a>
+            <span class="android-cta-wrap"><a class="store-pill store-pill--android" href="${androidApkURL}" download="QRTools-1.6.1.apk"><img src="${prefix}images/android-icon.svg" alt="" width="18" height="18"><span>${escape(androidLocales[code].cta)}</span></a><span class="cta-qr-popover" aria-hidden="true">${androidApkQrSvg}<span class="cta-qr-caption">${escape(androidLocales[code].qrCaption)}</span></span></span>
             <a class="ghost-link" href="${chromeStoreURL}"><img src="${prefix}images/chrome-web-store-icon.svg" alt="" width="18" height="18"><span>${escape(hero.chromeCta)}</span>${icon('arrow-up-right')}</a>
           </div>
           <ul class="trust-strip" aria-label="Highlights">
@@ -393,9 +396,10 @@ ${Object.entries(locales).map(([language, entry]) => `  <link rel="alternate" hr
               <p class="ecosystem-eyebrow">${escape(showcase.ecosystem.eyebrow)}</p>
               <div class="app-band-head"><img src="${prefix}favicon/apple-touch-icon.png" width="52" height="52" alt=""><div><h2>${escape(app.name)}</h2><p class="app-band-sub">${escape(app.subtitle)}</p></div></div>
               <p class="app-band-desc">${escape(nativePromo(app, page))}</p>
-              <div class="ecosystem-chips"><span>${icon('check')}${escape(showcase.ecosystem.safariBadge)}</span><span>${icon('check')}${escape(showcase.ecosystem.chromeBadge)}</span></div>
+              <div class="ecosystem-chips"><span>${icon('check')}${escape(showcase.ecosystem.safariBadge)}</span><span>${icon('check')}${escape(androidLocales[code].badge)}</span><span>${icon('check')}${escape(showcase.ecosystem.chromeBadge)}</span></div>
               <div class="app-band-actions">
                 <a class="ecosystem-btn-primary" href="${appStoreURL}"><img src="${prefix}images/app-store-icon.svg" width="19" height="19" alt=""><span>${escape(app.download)}</span></a>
+                <a class="ecosystem-btn-secondary" href="${androidApkURL}" download="QRTools-1.6.1.apk"><img src="${prefix}images/android-icon.svg" width="18" height="18" alt=""><span>${escape(androidLocales[code].download)}</span></a>
                 <a class="ecosystem-btn-secondary" href="${chromeStoreURL}"><img src="${prefix}images/chrome-web-store-icon.svg" width="18" height="18" alt=""><span>${escape(showcase.ecosystem.chromeCta)}</span></a>
                 <a class="ecosystem-link" href="/${locale.path}${appSlug}"><span>${escape(app.learnMore)}</span>${icon('arrow-up-right')}</a>
               </div>
@@ -436,7 +440,7 @@ for (const [code, locale] of Object.entries(locales)) {
 }
 
 await updateLegacySeo(root, locales, pages, escape, { tokenVersion, baseVersion });
-await buildAppPages(root, locales, escape, { stylesheetVersion, tokenVersion });
+await buildAppPages(root, locales, escape, { stylesheetVersion, tokenVersion, androidApkQrSvg });
 
 const markdownPaths = Object.values(locales).flatMap((locale) => pages.map((page) => `/${locale.path}${page.slug || 'index'}.md`));
 for (const locale of Object.values(locales)) markdownPaths.push(`/${locale.path}${appSlug}.md`);
@@ -476,6 +480,7 @@ ${Object.entries(locales).map(([code, locale]) => `- [${appLocales[code].name}](
 ## Optional
 
 - [QR Tools on the App Store](${appStoreURL}): The iPhone, iPad and Mac app with the Safari extension.
+- [QR Tools for Android (APK 1.6.1)](${androidApkURL}): The offline Android app (zero internet permission) with PDF multi-QR reader, Avery 5160 preflight and browser share target.
 - [QR Tools on the Chrome Web Store](${chromeStoreURL}): The desktop Chrome extension.
 `;
 await writeFile(resolve(root, 'llms.txt'), llms);
@@ -496,7 +501,7 @@ async function buildAssets() {
     }
   }
   const notices = [];
-  for (const [dependency, filename] of [['qrcode', 'license'], ['dijkstrajs', 'LICENSE.md'], ['jsqr', 'LICENSE'], ['lucide', 'LICENSE'], ['papaparse', 'LICENSE'], ['fflate', 'LICENSE'], ['luxon', 'LICENSE.md'], ['ics', 'LICENSE'], ['nanoid', 'LICENSE'], ['yup', 'LICENSE.md'], ['property-expr', 'LICENSE.txt'], ['runes2', 'LICENSE'], ['toposort', 'License']]) {
+  for (const [dependency, filename] of [['qrcode', 'license'], ['dijkstrajs', 'LICENSE.md'], ['jsqr', 'LICENSE'], ['lucide', 'LICENSE'], ['papaparse', 'LICENSE'], ['fflate', 'LICENSE'], ['luxon', 'LICENSE.md'], ['ics', 'LICENSE'], ['nanoid', 'LICENSE'], ['yup', 'LICENSE.md'], ['property-expr', 'LICENSE.txt'], ['runes2', 'LICENSE'], ['toposort', 'License'], ['bezier-easing', 'LICENSE'], ['number-flow', 'LICENSE.md'], ['motion', 'LICENSE.md'], ['motion-dom', 'LICENSE.md'], ['motion-utils', 'LICENSE.md']]) {
     notices.push(`${dependency}\n${await readFile(resolve(root, 'node_modules', dependency, filename), 'utf8')}`);
   }
   // tiny-case omits its license file, but declares MIT and its author in package.json.

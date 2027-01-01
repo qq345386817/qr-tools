@@ -1,5 +1,12 @@
 import QRCode from 'qrcode';
 import { cleanLink } from './content.mjs';
+import {
+  animateHeightTransition,
+  createSlidingPill,
+  mountNumberFlow,
+  setButtonMotionState,
+  triggerCopyFeedback,
+} from './motion-primitives.mjs';
 
 const DEMO_SCENARIOS = {
   tracking: {
@@ -92,6 +99,7 @@ export function initShowcase(showcase) {
   const phoneUrl = document.getElementById('demo-phone-url');
   const phoneCard = document.getElementById('demo-phone-card');
   const scenarioButtons = [...document.querySelectorAll('[data-demo-scenario]')];
+  const syncScenarioPill = createSlidingPill(document.querySelector('.demo-scenarios'), '.scenario-pill', 'aria-pressed');
   const stepItems = [...document.querySelectorAll('.duo-step')];
 
   let activeScenario = 'tracking';
@@ -136,6 +144,7 @@ export function initShowcase(showcase) {
       const on = btn.dataset.demoScenario === activeScenario;
       btn.setAttribute('aria-pressed', String(on));
     }
+    syncScenarioPill();
 
     if (urlBar) urlBar.textContent = hostText;
     if (inputField) inputField.textContent = payload;
@@ -223,6 +232,7 @@ export function initShowcase(showcase) {
     transformed = !transformed;
     setActiveStep(transformed ? 1 : 0, false);
     updateDemoUI(true);
+    setButtonMotionState(actionBtn, 'done', 900);
   });
 
   copyBtn?.addEventListener('click', async () => {
@@ -235,13 +245,13 @@ export function initShowcase(showcase) {
         if (blob) await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
       }
       label.textContent = demo.copiedBadge;
-      copyBtn.dataset.copied = 'true';
+      triggerCopyFeedback(copyBtn, 1500);
     } catch {
       label.textContent = demo.copiedBadge;
+      triggerCopyFeedback(copyBtn, 1500);
     }
     setTimeout(() => {
       label.textContent = original;
-      delete copyBtn.dataset.copied;
     }, 1500);
   });
 
@@ -311,20 +321,24 @@ function initWorkflowStory(story, reducedMotion) {
   if (!section || !story) return;
 
   const tabs = [...section.querySelectorAll('[data-story-tab]')];
+  const syncStoryPill = createSlidingPill(section.querySelector('.story-tabs'), '[data-story-tab]');
   const panels = [...section.querySelectorAll('[data-story-panel]')];
   const stage = section.querySelector('.story-stage');
 
   function activateChapter(id) {
     section.dataset.activeChapter = id;
-    tabs.forEach((btn, idx) => {
-      const active = btn.dataset.storyTab === id;
-      btn.setAttribute('aria-selected', String(active));
-      btn.tabIndex = active ? 0 : -1;
-      if (stage) stage.style.setProperty(`--g${idx}`, active ? '1' : '0');
+    animateHeightTransition(stage, () => {
+      tabs.forEach((btn, idx) => {
+        const active = btn.dataset.storyTab === id;
+        btn.setAttribute('aria-selected', String(active));
+        btn.tabIndex = active ? 0 : -1;
+        if (stage) stage.style.setProperty(`--g${idx}`, active ? '1' : '0');
+      });
+      panels.forEach((panel) => {
+        panel.hidden = panel.dataset.storyPanel !== id;
+      });
     });
-    panels.forEach((panel) => {
-      panel.hidden = panel.dataset.storyPanel !== id;
-    });
+    syncStoryPill();
   }
 
   for (const btn of tabs) {
@@ -356,13 +370,14 @@ function initWorkflowStory(story, reducedMotion) {
   const grid1 = document.getElementById('avery-sheet-1');
   const grid2 = document.getElementById('avery-sheet-2');
   const slotValue = document.getElementById('avery-slot-value');
+  const updateSlotFlow = mountNumberFlow(slotValue, { prefix: '#', initial: 29 });
   const slotRange = document.getElementById('avery-slot-range');
   const presetBtns = [...section.querySelectorAll('[data-slot-preset]')];
   const ROW_COUNT = 3;
 
   function renderAvery(startSlot) {
     const slot = Math.max(1, Math.min(30, Number(startSlot) || 29));
-    if (slotValue) slotValue.textContent = `#${slot}`;
+    updateSlotFlow(slot);
     if (slotRange) slotRange.value = String(slot);
     presetBtns.forEach((btn) => btn.setAttribute('aria-pressed', String(Number(btn.dataset.slotPreset) === slot)));
 

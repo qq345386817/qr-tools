@@ -33,8 +33,10 @@ test('native App pages, visible copy and agent documents agree in every language
     assert.equal(entity.name, app.name);
     assert.equal(entity.installUrl, 'https://apps.apple.com/app/id6526476285');
     assert.equal(entity.aggregateRating, undefined);
-    assert.equal(entity.operatingSystem, 'iOS, iPadOS, macOS');
+    assert.equal(entity.operatingSystem, 'iOS, iPadOS, macOS, Android');
     assert.equal(entity.featureList.length, 6);
+    assert.ok(source.includes('https://dl.qrtools.luopeike.com/QRTools-1.6.1.apk'), `${code}: Android APK link on app page`);
+    assert.ok(markdown.includes('https://dl.qrtools.luopeike.com/QRTools-1.6.1.apk'), `${code}: Android APK link in app markdown`);
     assert.ok(entity.description.includes('1.6.1'));
     assert.ok(entity.featureList.some((feature) => feature.includes('Avery 5160')));
     assert.ok(markdown.includes('localhost') && markdown.includes('29') && markdown.includes('30'));

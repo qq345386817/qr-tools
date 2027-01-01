@@ -203,3 +203,14 @@ export const appLocales = {
     ]
   }
 };
+
+export const androidLocales = {
+  en: { cta: 'Android APK', download: 'Download Android APK', qrCaption: 'Scan on Android for APK', badge: 'Android APK (Offline)' },
+  'zh-Hans': { cta: 'Android 安装包', download: '下载 Android 安装包 (APK)', qrCaption: 'Android 扫码直装 APK', badge: 'Android 离线安装包' },
+  'zh-Hant': { cta: 'Android 安裝包', download: '下載 Android 安裝包 (APK)', qrCaption: 'Android 掃碼安裝 APK', badge: 'Android 離線安裝包' },
+  ja: { cta: 'Android APK', download: 'Android版 APK をダウンロード', qrCaption: 'Androidで読み取ってAPKを入手', badge: 'Android版 APK（オフライン）' },
+  ko: { cta: 'Android APK', download: 'Android APK 다운로드', qrCaption: 'Android에서 스캔해 APK 받기', badge: 'Android 오프라인 APK' },
+  de: { cta: 'Android-APK', download: 'Android-APK laden', qrCaption: 'Mit Android für APK scannen', badge: 'Android-APK (Offline)' },
+  fr: { cta: 'APK Android', download: 'Télécharger l’APK Android', qrCaption: 'Scanner sur Android pour l’APK', badge: 'APK Android (Hors ligne)' },
+  es: { cta: 'APK Android', download: 'Descargar APK para Android', qrCaption: 'Escanea en Android para el APK', badge: 'APK Android (Sin conexión)' },
+};
